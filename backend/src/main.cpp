@@ -354,10 +354,10 @@ int main(int argc, char **argv) {
                     throw std::invalid_argument("choose at most two experiments");
                 state["benchmarkComparisons"] = json::array();
                 for (const auto &id : j["experimentIds"]) {
-                    if (!id.is_number_integer() || id.get<double>() < 1 ||
-                        id.get<double>() > std::numeric_limits<int>::max())
+                    if (!id.is_number_integer() || id.template get<double>() < 1 ||
+                        id.template get<double>() > std::numeric_limits<int>::max())
                         throw std::invalid_argument("invalid experiment ID");
-                    auto experiment = db.experiment(id.get<int>());
+                    auto experiment = db.experiment(id.template get<int>());
                     if (experiment["kind"] != "benchmark")
                         throw std::invalid_argument("benchmark required");
                     state["benchmarkComparisons"].push_back(
