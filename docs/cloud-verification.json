@@ -1,0 +1,14 @@
+{
+  "url": "https://nexus-3d-emergency.vercel.app",
+  "passed": true,
+  "cppMovement": true,
+  "visitorsIsolated": true,
+  "benchmarks": true,
+  "coverage": true,
+  "replay": true,
+  "offlineAnalysis": true,
+  "arabicMobile": true,
+  "browserErrors": 0,
+  "pinnedWebSocket": true,
+  "reconnectRecovery": true
+}

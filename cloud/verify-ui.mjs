@@ -73,6 +73,7 @@ try {
   await page.locator(".city-root").waitFor({ timeout: 60000 });
   await other.goto(url);
   await other.locator(".city-root").waitFor({ timeout: 60000 });
+  console.log("UI: both visitor cities loaded");
   assert.equal(
     await page.locator(".city-root").getAttribute("data-node-count"),
     "100",
@@ -102,6 +103,7 @@ try {
   });
   await page.getByRole("button", { name: "Pause", exact: true }).click();
   const paused = await api(page, "/simulation/state");
+  console.log("UI: native movement confirmed");
   assert.deepEqual(await api(other, "/simulation/state"), beforeB);
   const route = await api(page, "/routes/calculate", "POST", {
     from: 0,
@@ -117,6 +119,7 @@ try {
     .getByRole("button", { name: "Run experiment", exact: true })
     .click();
   await page.getByTestId("benchmark-results").waitFor();
+  console.log("UI: benchmark finished");
   assert.equal(
     await page.getByTestId("benchmark-results").locator("tbody tr").count(),
     2,
@@ -127,6 +130,7 @@ try {
     .getByRole("button", { name: "Run experiment", exact: true })
     .click();
   await page.getByTestId("coverage-results").waitFor();
+  console.log("UI: coverage finished");
   assert.equal(
     await page.getByTestId("coverage-results").locator("tbody tr").count(),
     3,
@@ -139,6 +143,7 @@ try {
     .getByLabel("Historical run", { exact: true })
     .selectOption(String(saved.runId));
   await page.getByTestId("replay-scene").waitFor();
+  console.log("UI: replay loaded");
   await page.getByLabel("Replay time", { exact: true }).press("End");
   await nav("AI assistant");
   await page
@@ -151,30 +156,44 @@ try {
     .getByRole("button", { name: "Send question", exact: true })
     .click();
   await page.locator(".message.assistant").waitFor();
+  console.log("UI: offline summary displayed");
   assert.ok(
     (await page.locator(".message.assistant").innerText()).includes(
       "OpenAI was not used",
     ),
   );
   await nav("Live simulation");
-  const previousSession = (await api(page, "/simulation/state")).cloud.session;
-  await page.evaluate(() => window.__nexusTestSocket.close());
+  await page.evaluate(() => {
+    window.__nexusOldSocket = window.__nexusTestSocket;
+    window.__nexusTestSocket.close();
+  });
   await wait(async () => {
     try {
+      if (
+        !(await page.evaluate(
+          () => window.__nexusTestSocket !== window.__nexusOldSocket,
+        ))
+      )
+        return false;
       const fresh = await api(page, "/simulation/state");
-      return fresh.cloud.session !== previousSession && fresh.time === 0;
+      return fresh.cloud.ephemeral && fresh.vehicles.length === 6;
     } catch {
       return false;
     }
   });
   await mkdir(resolve(root, "docs"), { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 1600 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator(".city-root canvas").waitFor();
+  await page.waitForTimeout(1200);
   await page.screenshot({
     path: resolve(root, "docs/cloud-live.png"),
-    fullPage: true,
+    fullPage: false,
   });
   await page.getByRole("button", { name: "العربية", exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(800);
+  await page.evaluate(() => window.scrollTo(0, 0));
   assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
   assert.equal(
     await page.evaluate(

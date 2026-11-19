@@ -90,7 +90,7 @@ async function getSession(req, res) {
   let childPort = 12000;
   while (ports.has(childPort)) childPort++;
   ports.add(childPort);
-  const directory = resolve(sessionRoot, id);
+  const directory = resolve(sessionRoot, randomUUID());
   // Reserve synchronously before yielding, so simultaneous first API requests
   // carrying the HTML cookie share one process and respect the capacity limit.
   mkdirSync(directory, { recursive: true });

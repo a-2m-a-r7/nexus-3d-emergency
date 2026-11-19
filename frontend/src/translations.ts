@@ -1,8 +1,9 @@
 export const messages = {
   'cloud.notice': [
-    'Online demonstration: each visitor has a separate C++ session. Cloud storage is temporary and may reset after inactivity or a container restart. Use the desktop version for durable local history.',
-    'عرض سحابي: لكل زائر جلسة C++ منفصلة. الحفظ مؤقت وقد يُعاد بعد عدم النشاط أو إعادة تشغيل الحاوية. استخدم نسخة الكمبيوتر للتاريخ المحلي الدائم.',
+    'Online demonstration: each visitor has a separate C++ session. Cloud storage is temporary and may reset when the page reloads or reconnects. Use the desktop version for durable local history.',
+    'عرض سحابي: لكل زائر جلسة C++ منفصلة. الحفظ مؤقت وقد يبدأ من جديد عند تحديث الصفحة أو إعادة الاتصال. استخدم نسخة الكمبيوتر للتاريخ المحلي الدائم.',
   ],
+  'cloud.online': ['Cloud demonstration', 'عرض سحابي'],
   'error.cloud_capacity': [
     'All demo sessions are busy. Please try again shortly.',
     'جلسات العرض مشغولة حاليًا. أعد المحاولة بعد قليل.',

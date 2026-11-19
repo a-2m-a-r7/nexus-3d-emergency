@@ -348,7 +348,7 @@ export default function App() {
             </div>
             <span className="local-badge">
               <span className={`connection-dot ${offline ? 'offline' : ''}`} />
-              {t(offline ? 'offline' : 'local')}
+              {t(offline ? 'offline' : state?.cloud ? 'cloud.online' : 'local')}
             </span>
             <span className="avatar">NX</span>
           </div>
