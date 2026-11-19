@@ -418,7 +418,11 @@ export default function App() {
             </div>
           ) : (
             <>
-              {state.cloud?.ephemeral && <p className="notice" role="status">{t('cloud.notice')}</p>}
+              {state.cloud?.ephemeral && (
+                <p className="notice" role="status">
+                  {t('cloud.notice')}
+                </p>
+              )}
               {!['replay', 'benchmark', 'coverage'].includes(page) && (
                 <>
                   <div className="kpis">

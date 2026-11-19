@@ -1,7 +1,16 @@
 export const messages = {
-  'cloud.notice': ['Online demonstration: each visitor has a separate C++ session. Cloud storage is temporary and may reset after inactivity or a container restart. Use the desktop version for durable local history.', 'عرض سحابي: لكل زائر جلسة C++ منفصلة. الحفظ مؤقت وقد يُعاد بعد عدم النشاط أو إعادة تشغيل الحاوية. استخدم نسخة الكمبيوتر للتاريخ المحلي الدائم.'],
-  'error.cloud_capacity': ['All demo sessions are busy. Please try again shortly.', 'جلسات العرض مشغولة حاليًا. أعد المحاولة بعد قليل.'],
-  'error.cloud_engine_unavailable': ['The cloud simulation is starting or restarting. Please retry.', 'تبدأ المحاكاة السحابية أو تُعاد حاليًا. أعد المحاولة.'],
+  'cloud.notice': [
+    'Online demonstration: each visitor has a separate C++ session. Cloud storage is temporary and may reset after inactivity or a container restart. Use the desktop version for durable local history.',
+    'عرض سحابي: لكل زائر جلسة C++ منفصلة. الحفظ مؤقت وقد يُعاد بعد عدم النشاط أو إعادة تشغيل الحاوية. استخدم نسخة الكمبيوتر للتاريخ المحلي الدائم.',
+  ],
+  'error.cloud_capacity': [
+    'All demo sessions are busy. Please try again shortly.',
+    'جلسات العرض مشغولة حاليًا. أعد المحاولة بعد قليل.',
+  ],
+  'error.cloud_engine_unavailable': [
+    'The cloud simulation is starting or restarting. Please retry.',
+    'تبدأ المحاكاة السحابية أو تُعاد حاليًا. أعد المحاولة.',
+  ],
   'lab.record': ['Saved experiment #{id}', 'التجربة المحفوظة #{id}'],
   stations: ['Station reception', 'استقبال المحطات'],
   'event.capacity': [
