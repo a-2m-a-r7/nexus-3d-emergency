@@ -1,0 +1,14 @@
+.git
+.vercel
+.env
+.env.*
+**/node_modules
+**/build
+**/data
+**/test-results
+**/*.log
+**/*.tsbuildinfo
+output
+tmp
+runtime
+docs

@@ -1,0 +1,15 @@
+{
+  "fixedSteps": 6000,
+  "networkNodes": 100,
+  "persistenceSnapshots": 100,
+  "routingChecksum": 139050.0,
+  "routingMeanMs": 0.0024704799999999997,
+  "routingQueries": 5000,
+  "routingTotalMs": 12.3524,
+  "snapshotMeanBytes": 44003,
+  "snapshotMeanMs": 1.1535325,
+  "snapshotSerializations": 200,
+  "stepMeanMs": 0.0012693833333333334,
+  "writerFlushTotalMs": 175.9098,
+  "writerMeanMs": 1.7590979999999998
+}

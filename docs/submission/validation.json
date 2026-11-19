@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-19",
+  "environment": {
+    "os": "Windows x64",
+    "node": "25.8.0",
+    "cpp": "MSVC Release C++17",
+    "browser": "Chromium 1248 / SwiftShader",
+    "frontend": "production dist served by scripts/serve.mjs"
+  },
+  "checks": {
+    "cmakeRelease": "passed",
+    "ctest": {
+      "passed": 2,
+      "total": 2
+    },
+    "cpp": {
+      "originalChecks": 316,
+      "nexus3Checks": 112
+    },
+    "restNodeTests": {
+      "passed": 14,
+      "failed": 0
+    },
+    "aiMockedTests": {
+      "passed": 15,
+      "failed": 0
+    },
+    "frontendModelTests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "frontendBuild": "passed",
+    "bilingualKeys": 454,
+    "productionBrowserTests": {
+      "passed": 14,
+      "failed": 0,
+      "durationMinutes": 1.3
+    },
+    "deliveryLauncher": {
+      "health": true,
+      "html": true,
+      "assets": true,
+      "apiProxy": true,
+      "missingAsset404": true,
+      "postGuard405": true,
+      "traversalGuard403": true
+    },
+    "screenshots": {
+      "count": 18,
+      "browserErrors": 0,
+      "providerRequests": 0
+    },
+    "pdf": {
+      "pages": 66,
+      "a4": true,
+      "allPagesRendered": true,
+      "visualReview": "passed",
+      "overflowPages": 0,
+      "blankPages": 0,
+      "searchableText": true
+    },
+    "extractedZipSmoke": {
+      "passed": true,
+      "extractedZip": true,
+      "pathWithSpaces": true,
+      "nodeModulesRequired": false,
+      "freshDatabase": true,
+      "health": true,
+      "incidentMutation": true,
+      "alternativeRoutes": true,
+      "frontend": true
+    }
+  },
+  "provider": {
+    "successfulLiveResponseVerified": false,
+    "status": "prior real request exhausted credits; current tests mocked or offline-only"
+  },
+  "limits": [
+    "Three.js bundle-size warning remains",
+    "Windows x64 verified; other operating systems unverified here",
+    "Full snapshot polling; explicit memory/queue limits; durable history grows on disk"
+  ]
+}

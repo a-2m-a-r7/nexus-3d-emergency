@@ -1,0 +1,19 @@
+FROM node:24-bookworm-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends g++ cmake make ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY backend/ backend/
+RUN cmake -S backend -B /tmp/nexus-build -DCMAKE_BUILD_TYPE=Release && cmake --build /tmp/nexus-build --parallel 2 && ctest --test-dir /tmp/nexus-build --output-on-failure
+COPY frontend/package.json frontend/package-lock.json frontend/
+RUN npm --prefix frontend ci --no-audit --no-fund
+COPY frontend/ frontend/
+RUN npm --prefix frontend run build
+
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY --from=build /tmp/nexus-build/nexus_server runtime/nexus_server
+COPY --from=build /app/frontend/dist frontend/dist
+COPY ai/ ai/
+COPY cloud/ cloud/
+ENV NODE_ENV=production
+EXPOSE 80
+CMD ["node", "cloud/server.mjs"]

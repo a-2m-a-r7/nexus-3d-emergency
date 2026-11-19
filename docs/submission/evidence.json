@@ -1,0 +1,4490 @@
+{
+  "date": "2026-11-19",
+  "screenshots": [
+    "01-live-en.png",
+    "02-route-comparison.png",
+    "03-configuration.png",
+    "04-incidents.png",
+    "05-vehicles-return.png",
+    "06-roads-traffic.png",
+    "07-analytics.png",
+    "08-activity.png",
+    "09-replay.png",
+    "09b-replay-map.png",
+    "10-benchmark.png",
+    "10b-benchmark-table.png",
+    "11-coverage.png",
+    "11b-coverage-map.png",
+    "12-offline-analysis.png",
+    "12b-recorded-facts.png",
+    "13-arabic-live.png",
+    "14-mobile-ar.png"
+  ],
+  "providerRequests": 0,
+  "recordedRun": 200,
+  "recordedTime": 51.800000000000466,
+  "returningVehicle": 3,
+  "benchmark": {
+    "configuration": {
+      "duration": 180,
+      "dynamicTraffic": true,
+      "interval": 6,
+      "scenario": "normal",
+      "seeds": [
+        42,
+        202,
+        404
+      ],
+      "startDelay": 1
+    },
+    "created": "2026-11-19 09:12:17",
+    "definitions": {
+      "completionRate": "resolved divided by all generated incidents; null with no incidents",
+      "districtCoverage": "arrivals divided by incidents in district; null without incidents",
+      "executionMs": "measured initialization plus fixed-step execution elapsed time; not reproducible outcome data",
+      "response": "arrival minus creation, among arrivals; median midpoint, P95 nearest rank",
+      "unreachable": "pending incidents whose current reason is unreachable",
+      "unserved": "pending incidents at horizon; active assignments reported separately",
+      "utilization": "busy comparison/travel/service/return/blocked seconds divided by fleet simulated seconds"
+    },
+    "engine": "nexus-3.0.0",
+    "experimentId": 27,
+    "failureCases": [
+      {
+        "policy": "nearest_cost",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 17
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 18
+      },
+      {
+        "policy": "first_available",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "first_available",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 17
+      },
+      {
+        "policy": "first_available",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 18
+      }
+    ],
+    "kind": "benchmark",
+    "networkVersion": "grid-v2",
+    "outcome": "completed",
+    "policyVersion": 1,
+    "rows": [
+      {
+        "active": 4,
+        "completionRate": 0.3333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 28.400000000000347,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 41.17499999999873,
+            "coverage": 0.4,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 3
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 67.29999999999816,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 68.0301,
+        "incidentSignature": "e257a39faf2b82dc",
+        "meanResponse": 47.61999999999879,
+        "medianResponse": 53.14999999999911,
+        "networkRevision": 12,
+        "p95Response": 108.99999999999659,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 10,
+        "responseSamples": 10,
+        "responseTimes": [
+          13.899999999999963,
+          58.90000000000054,
+          28.400000000000347,
+          0,
+          108.99999999999659,
+          48.399999999999594,
+          57.89999999999863,
+          35.899999999999025,
+          65.3999999999965,
+          58.399999999996695
+        ],
+        "scenario": "normal",
+        "seed": 42,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.8894444444444471
+      },
+      {
+        "active": 5,
+        "completionRate": 0.26666666666666666,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 49.6499999999995,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 56.23333333333236,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 55.89999999999684,
+            "coverage": 0.16666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 81.89999999999822,
+            "coverage": 0.42857142857142855,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 67.1146,
+        "incidentSignature": "8d8d51fd175ad51a",
+        "meanResponse": 63.28888888888751,
+        "medianResponse": 65.39999999999863,
+        "networkRevision": 12,
+        "p95Response": 129.89999999999412,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 8,
+        "responseSamples": 9,
+        "responseTimes": [
+          48.90000000000044,
+          66.90000000000009,
+          34.90000000000044,
+          26.400000000000375,
+          72.89999999999863,
+          65.39999999999863,
+          68.39999999999803,
+          129.89999999999412,
+          55.89999999999684
+        ],
+        "scenario": "normal",
+        "seed": 202,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 17,
+        "utilization": 0.9116666666666688
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 50.89999999999722,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 17.599999999999113,
+            "coverage": 0.6,
+            "district": 2,
+            "total": 5
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 54.39999999999901,
+            "coverage": 0.25,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 62.3767,
+        "incidentSignature": "54f7dfce95592a25",
+        "meanResponse": 38.799999999998796,
+        "medianResponse": 46.89999999999735,
+        "networkRevision": 12,
+        "p95Response": 65.3999999999963,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          45.90000000000049,
+          31.40000000000039,
+          51.90000000000025,
+          0,
+          54.89999999999709,
+          65.3999999999963,
+          46.89999999999735,
+          46.89999999999735
+        ],
+        "scenario": "normal",
+        "seed": 404,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.689537037037043
+      },
+      {
+        "active": 4,
+        "completionRate": 0.3333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 28.400000000000347,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 41.17499999999873,
+            "coverage": 0.4,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 3
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 67.29999999999816,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 67.6547,
+        "incidentSignature": "e257a39faf2b82dc",
+        "meanResponse": 47.61999999999879,
+        "medianResponse": 53.14999999999911,
+        "networkRevision": 12,
+        "p95Response": 108.99999999999659,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 10,
+        "responseSamples": 10,
+        "responseTimes": [
+          13.899999999999963,
+          58.90000000000054,
+          28.400000000000347,
+          0,
+          108.99999999999659,
+          48.399999999999594,
+          57.89999999999863,
+          35.899999999999025,
+          65.3999999999965,
+          58.399999999996695
+        ],
+        "scenario": "normal",
+        "seed": 42,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.8894444444444471
+      },
+      {
+        "active": 5,
+        "completionRate": 0.26666666666666666,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 78.3999999999977,
+            "coverage": 0.42857142857142855,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 48.899999999999444,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 59.89999999999661,
+            "coverage": 0.16666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 83.8999999999982,
+            "coverage": 0.42857142857142855,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 67.1547,
+        "incidentSignature": "8d8d51fd175ad51a",
+        "meanResponse": 69.34999999999825,
+        "medianResponse": 63.39999999999835,
+        "networkRevision": 12,
+        "p95Response": 131.899999999994,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 8,
+        "responseSamples": 10,
+        "responseTimes": [
+          52.900000000000496,
+          66.90000000000009,
+          43.90000000000057,
+          36.900000000000524,
+          72.89999999999863,
+          23.90000000000034,
+          78.89999999999743,
+          131.899999999994,
+          125.39999999999395,
+          59.89999999999661
+        ],
+        "scenario": "normal",
+        "seed": 202,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 17,
+        "utilization": 0.9116666666666688
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 73.14999999999597,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 13.59999999999934,
+            "coverage": 0.6,
+            "district": 2,
+            "total": 5
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 52.399999999999146,
+            "coverage": 0.25,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 64.3263,
+        "incidentSignature": "54f7dfce95592a25",
+        "meanResponse": 41.74444444444308,
+        "medianResponse": 39.90000000000057,
+        "networkRevision": 12,
+        "p95Response": 89.39999999999515,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          51.900000000000574,
+          31.40000000000039,
+          39.90000000000057,
+          0,
+          89.39999999999515,
+          65.3999999999963,
+          56.89999999999678,
+          34.89999999999803
+        ],
+        "scenario": "normal",
+        "seed": 404,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.6895370370370418
+      }
+    ],
+    "summary": [
+      {
+        "completionRate": 0.3,
+        "meanResponse": 49.82142857142731,
+        "medianResponse": 50.40000000000035,
+        "p95Response": 108.99999999999659,
+        "policy": "nearest_cost",
+        "resolved": 27,
+        "responseSamples": 28,
+        "total": 90,
+        "unreachable": 0,
+        "unserved": 51,
+        "utilization": 0.8302160493826923
+      },
+      {
+        "completionRate": 0.3,
+        "meanResponse": 53.289655172412346,
+        "medianResponse": 52.900000000000496,
+        "p95Response": 125.39999999999395,
+        "policy": "first_available",
+        "resolved": 27,
+        "responseSamples": 29,
+        "total": 90,
+        "unreachable": 0,
+        "unserved": 51,
+        "utilization": 0.8302160493826918
+      }
+    ]
+  },
+  "coverage": {
+    "configuration": {
+      "budget": 2,
+      "candidates": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "samples": 60,
+      "seed": 42,
+      "threshold": 25
+    },
+    "created": "2026-11-19 09:12:18",
+    "engine": "nexus-3.0.0",
+    "executionMs": 41.812,
+    "experimentId": 28,
+    "kind": "coverage",
+    "methodology": "Potential travel-time coverage on a frozen authoritative road-cost snapshot. Existing open compatible stations form baseline; proposed stations serve both types. Same seeded generated incidents for all layouts. Greedy maximizes covered samples, then minimizes unreachable count, then total reachable travel time; node ID resolves ties. Simple chooses evenly spaced candidate IDs. Excludes fleet contention, queueing, comparison delay and service; not an operational deployment recommendation.",
+    "network": {
+      "nodes": [
+        {
+          "district": 0,
+          "id": 0,
+          "x": -36,
+          "z": -36
+        },
+        {
+          "district": 0,
+          "id": 1,
+          "x": -28,
+          "z": -36
+        },
+        {
+          "district": 0,
+          "id": 2,
+          "x": -20,
+          "z": -36
+        },
+        {
+          "district": 0,
+          "id": 3,
+          "x": -12,
+          "z": -36
+        },
+        {
+          "district": 0,
+          "id": 4,
+          "x": -4,
+          "z": -36
+        },
+        {
+          "district": 1,
+          "id": 5,
+          "x": 8,
+          "z": -36
+        },
+        {
+          "district": 1,
+          "id": 6,
+          "x": 16,
+          "z": -36
+        },
+        {
+          "district": 1,
+          "id": 7,
+          "x": 24,
+          "z": -36
+        },
+        {
+          "district": 1,
+          "id": 8,
+          "x": 32,
+          "z": -36
+        },
+        {
+          "district": 1,
+          "id": 9,
+          "x": 40,
+          "z": -36
+        },
+        {
+          "district": 0,
+          "id": 10,
+          "x": -36,
+          "z": -28
+        },
+        {
+          "district": 0,
+          "id": 11,
+          "x": -28,
+          "z": -28
+        },
+        {
+          "district": 0,
+          "id": 12,
+          "x": -20,
+          "z": -28
+        },
+        {
+          "district": 0,
+          "id": 13,
+          "x": -12,
+          "z": -28
+        },
+        {
+          "district": 0,
+          "id": 14,
+          "x": -4,
+          "z": -28
+        },
+        {
+          "district": 1,
+          "id": 15,
+          "x": 8,
+          "z": -28
+        },
+        {
+          "district": 1,
+          "id": 16,
+          "x": 16,
+          "z": -28
+        },
+        {
+          "district": 1,
+          "id": 17,
+          "x": 24,
+          "z": -28
+        },
+        {
+          "district": 1,
+          "id": 18,
+          "x": 32,
+          "z": -28
+        },
+        {
+          "district": 1,
+          "id": 19,
+          "x": 40,
+          "z": -28
+        },
+        {
+          "district": 0,
+          "id": 20,
+          "x": -36,
+          "z": -20
+        },
+        {
+          "district": 0,
+          "id": 21,
+          "x": -28,
+          "z": -20
+        },
+        {
+          "district": 0,
+          "id": 22,
+          "x": -20,
+          "z": -20
+        },
+        {
+          "district": 0,
+          "id": 23,
+          "x": -12,
+          "z": -20
+        },
+        {
+          "district": 0,
+          "id": 24,
+          "x": -4,
+          "z": -20
+        },
+        {
+          "district": 1,
+          "id": 25,
+          "x": 8,
+          "z": -20
+        },
+        {
+          "district": 1,
+          "id": 26,
+          "x": 16,
+          "z": -20
+        },
+        {
+          "district": 1,
+          "id": 27,
+          "x": 24,
+          "z": -20
+        },
+        {
+          "district": 1,
+          "id": 28,
+          "x": 32,
+          "z": -20
+        },
+        {
+          "district": 1,
+          "id": 29,
+          "x": 40,
+          "z": -20
+        },
+        {
+          "district": 0,
+          "id": 30,
+          "x": -36,
+          "z": -12
+        },
+        {
+          "district": 0,
+          "id": 31,
+          "x": -28,
+          "z": -12
+        },
+        {
+          "district": 0,
+          "id": 32,
+          "x": -20,
+          "z": -12
+        },
+        {
+          "district": 0,
+          "id": 33,
+          "x": -12,
+          "z": -12
+        },
+        {
+          "district": 0,
+          "id": 34,
+          "x": -4,
+          "z": -12
+        },
+        {
+          "district": 1,
+          "id": 35,
+          "x": 8,
+          "z": -12
+        },
+        {
+          "district": 1,
+          "id": 36,
+          "x": 16,
+          "z": -12
+        },
+        {
+          "district": 1,
+          "id": 37,
+          "x": 24,
+          "z": -12
+        },
+        {
+          "district": 1,
+          "id": 38,
+          "x": 32,
+          "z": -12
+        },
+        {
+          "district": 1,
+          "id": 39,
+          "x": 40,
+          "z": -12
+        },
+        {
+          "district": 0,
+          "id": 40,
+          "x": -36,
+          "z": -4
+        },
+        {
+          "district": 0,
+          "id": 41,
+          "x": -28,
+          "z": -4
+        },
+        {
+          "district": 0,
+          "id": 42,
+          "x": -20,
+          "z": -4
+        },
+        {
+          "district": 0,
+          "id": 43,
+          "x": -12,
+          "z": -4
+        },
+        {
+          "district": 0,
+          "id": 44,
+          "x": -4,
+          "z": -4
+        },
+        {
+          "district": 1,
+          "id": 45,
+          "x": 8,
+          "z": -4
+        },
+        {
+          "district": 1,
+          "id": 46,
+          "x": 16,
+          "z": -4
+        },
+        {
+          "district": 1,
+          "id": 47,
+          "x": 24,
+          "z": -4
+        },
+        {
+          "district": 1,
+          "id": 48,
+          "x": 32,
+          "z": -4
+        },
+        {
+          "district": 1,
+          "id": 49,
+          "x": 40,
+          "z": -4
+        },
+        {
+          "district": 3,
+          "id": 50,
+          "x": -36,
+          "z": 8
+        },
+        {
+          "district": 3,
+          "id": 51,
+          "x": -28,
+          "z": 8
+        },
+        {
+          "district": 3,
+          "id": 52,
+          "x": -20,
+          "z": 8
+        },
+        {
+          "district": 3,
+          "id": 53,
+          "x": -12,
+          "z": 8
+        },
+        {
+          "district": 3,
+          "id": 54,
+          "x": -4,
+          "z": 8
+        },
+        {
+          "district": 2,
+          "id": 55,
+          "x": 8,
+          "z": 8
+        },
+        {
+          "district": 2,
+          "id": 56,
+          "x": 16,
+          "z": 8
+        },
+        {
+          "district": 2,
+          "id": 57,
+          "x": 24,
+          "z": 8
+        },
+        {
+          "district": 2,
+          "id": 58,
+          "x": 32,
+          "z": 8
+        },
+        {
+          "district": 2,
+          "id": 59,
+          "x": 40,
+          "z": 8
+        },
+        {
+          "district": 3,
+          "id": 60,
+          "x": -36,
+          "z": 16
+        },
+        {
+          "district": 3,
+          "id": 61,
+          "x": -28,
+          "z": 16
+        },
+        {
+          "district": 3,
+          "id": 62,
+          "x": -20,
+          "z": 16
+        },
+        {
+          "district": 3,
+          "id": 63,
+          "x": -12,
+          "z": 16
+        },
+        {
+          "district": 3,
+          "id": 64,
+          "x": -4,
+          "z": 16
+        },
+        {
+          "district": 2,
+          "id": 65,
+          "x": 8,
+          "z": 16
+        },
+        {
+          "district": 2,
+          "id": 66,
+          "x": 16,
+          "z": 16
+        },
+        {
+          "district": 2,
+          "id": 67,
+          "x": 24,
+          "z": 16
+        },
+        {
+          "district": 2,
+          "id": 68,
+          "x": 32,
+          "z": 16
+        },
+        {
+          "district": 2,
+          "id": 69,
+          "x": 40,
+          "z": 16
+        },
+        {
+          "district": 3,
+          "id": 70,
+          "x": -36,
+          "z": 24
+        },
+        {
+          "district": 3,
+          "id": 71,
+          "x": -28,
+          "z": 24
+        },
+        {
+          "district": 3,
+          "id": 72,
+          "x": -20,
+          "z": 24
+        },
+        {
+          "district": 3,
+          "id": 73,
+          "x": -12,
+          "z": 24
+        },
+        {
+          "district": 3,
+          "id": 74,
+          "x": -4,
+          "z": 24
+        },
+        {
+          "district": 2,
+          "id": 75,
+          "x": 8,
+          "z": 24
+        },
+        {
+          "district": 2,
+          "id": 76,
+          "x": 16,
+          "z": 24
+        },
+        {
+          "district": 2,
+          "id": 77,
+          "x": 24,
+          "z": 24
+        },
+        {
+          "district": 2,
+          "id": 78,
+          "x": 32,
+          "z": 24
+        },
+        {
+          "district": 2,
+          "id": 79,
+          "x": 40,
+          "z": 24
+        },
+        {
+          "district": 3,
+          "id": 80,
+          "x": -36,
+          "z": 32
+        },
+        {
+          "district": 3,
+          "id": 81,
+          "x": -28,
+          "z": 32
+        },
+        {
+          "district": 3,
+          "id": 82,
+          "x": -20,
+          "z": 32
+        },
+        {
+          "district": 3,
+          "id": 83,
+          "x": -12,
+          "z": 32
+        },
+        {
+          "district": 3,
+          "id": 84,
+          "x": -4,
+          "z": 32
+        },
+        {
+          "district": 2,
+          "id": 85,
+          "x": 8,
+          "z": 32
+        },
+        {
+          "district": 2,
+          "id": 86,
+          "x": 16,
+          "z": 32
+        },
+        {
+          "district": 2,
+          "id": 87,
+          "x": 24,
+          "z": 32
+        },
+        {
+          "district": 2,
+          "id": 88,
+          "x": 32,
+          "z": 32
+        },
+        {
+          "district": 2,
+          "id": 89,
+          "x": 40,
+          "z": 32
+        },
+        {
+          "district": 3,
+          "id": 90,
+          "x": -36,
+          "z": 40
+        },
+        {
+          "district": 3,
+          "id": 91,
+          "x": -28,
+          "z": 40
+        },
+        {
+          "district": 3,
+          "id": 92,
+          "x": -20,
+          "z": 40
+        },
+        {
+          "district": 3,
+          "id": 93,
+          "x": -12,
+          "z": 40
+        },
+        {
+          "district": 3,
+          "id": 94,
+          "x": -4,
+          "z": 40
+        },
+        {
+          "district": 2,
+          "id": 95,
+          "x": 8,
+          "z": 40
+        },
+        {
+          "district": 2,
+          "id": 96,
+          "x": 16,
+          "z": 40
+        },
+        {
+          "district": 2,
+          "id": 97,
+          "x": 24,
+          "z": 40
+        },
+        {
+          "district": 2,
+          "id": 98,
+          "x": 32,
+          "z": 40
+        },
+        {
+          "district": 2,
+          "id": 99,
+          "x": 40,
+          "z": 40
+        }
+      ],
+      "roads": [
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 0,
+          "id": 0,
+          "to": 1
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 0,
+          "id": 1,
+          "to": 10
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 1,
+          "id": 2,
+          "to": 2
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 1,
+          "id": 3,
+          "to": 11
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 2,
+          "id": 4,
+          "to": 3
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 2,
+          "id": 5,
+          "to": 12
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 3,
+          "id": 6,
+          "to": 4
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 3,
+          "id": 7,
+          "to": 13
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 4,
+          "id": 8,
+          "to": 5
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 4,
+          "id": 9,
+          "to": 14
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 5,
+          "id": 10,
+          "to": 6
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 5,
+          "id": 11,
+          "to": 15
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 6,
+          "id": 12,
+          "to": 7
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 6,
+          "id": 13,
+          "to": 16
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 7,
+          "id": 14,
+          "to": 8
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 7,
+          "id": 15,
+          "to": 17
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 8,
+          "id": 16,
+          "to": 9
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 8,
+          "id": 17,
+          "to": 18
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 9,
+          "id": 18,
+          "to": 19
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 10,
+          "id": 19,
+          "to": 11
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 10,
+          "id": 20,
+          "to": 20
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 11,
+          "id": 21,
+          "to": 12
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 11,
+          "id": 22,
+          "to": 21
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 12,
+          "id": 23,
+          "to": 13
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 12,
+          "id": 24,
+          "to": 22
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 13,
+          "id": 25,
+          "to": 14
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 13,
+          "id": 26,
+          "to": 23
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 14,
+          "id": 27,
+          "to": 15
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 14,
+          "id": 28,
+          "to": 24
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 15,
+          "id": 29,
+          "to": 16
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 15,
+          "id": 30,
+          "to": 25
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 16,
+          "id": 31,
+          "to": 17
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 16,
+          "id": 32,
+          "to": 26
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 17,
+          "id": 33,
+          "to": 18
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 17,
+          "id": 34,
+          "to": 27
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 18,
+          "id": 35,
+          "to": 19
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 18,
+          "id": 36,
+          "to": 28
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 19,
+          "id": 37,
+          "to": 29
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 20,
+          "id": 38,
+          "to": 21
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 20,
+          "id": 39,
+          "to": 30
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 21,
+          "id": 40,
+          "to": 22
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 21,
+          "id": 41,
+          "to": 31
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 22,
+          "id": 42,
+          "to": 23
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 22,
+          "id": 43,
+          "to": 32
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 23,
+          "id": 44,
+          "to": 24
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 23,
+          "id": 45,
+          "to": 33
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 24,
+          "id": 46,
+          "to": 25
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 24,
+          "id": 47,
+          "to": 34
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 25,
+          "id": 48,
+          "to": 26
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 25,
+          "id": 49,
+          "to": 35
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 26,
+          "id": 50,
+          "to": 27
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 26,
+          "id": 51,
+          "to": 36
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 27,
+          "id": 52,
+          "to": 28
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 27,
+          "id": 53,
+          "to": 37
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 28,
+          "id": 54,
+          "to": 29
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 28,
+          "id": 55,
+          "to": 38
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 29,
+          "id": 56,
+          "to": 39
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 30,
+          "id": 57,
+          "to": 31
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 30,
+          "id": 58,
+          "to": 40
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 31,
+          "id": 59,
+          "to": 32
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 31,
+          "id": 60,
+          "to": 41
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 32,
+          "id": 61,
+          "to": 33
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 32,
+          "id": 62,
+          "to": 42
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 33,
+          "id": 63,
+          "to": 34
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 33,
+          "id": 64,
+          "to": 43
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 34,
+          "id": 65,
+          "to": 35
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 34,
+          "id": 66,
+          "to": 44
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 35,
+          "id": 67,
+          "to": 36
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 35,
+          "id": 68,
+          "to": 45
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 36,
+          "id": 69,
+          "to": 37
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 36,
+          "id": 70,
+          "to": 46
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 37,
+          "id": 71,
+          "to": 38
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 37,
+          "id": 72,
+          "to": 47
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 38,
+          "id": 73,
+          "to": 39
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 38,
+          "id": 74,
+          "to": 48
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 39,
+          "id": 75,
+          "to": 49
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 40,
+          "id": 76,
+          "to": 41
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 40,
+          "id": 77,
+          "to": 50
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 41,
+          "id": 78,
+          "to": 42
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 41,
+          "id": 79,
+          "to": 51
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 42,
+          "id": 80,
+          "to": 43
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 42,
+          "id": 81,
+          "to": 52
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 43,
+          "id": 82,
+          "to": 44
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 43,
+          "id": 83,
+          "to": 53
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 44,
+          "id": 84,
+          "to": 45
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 44,
+          "id": 85,
+          "to": 54
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 45,
+          "id": 86,
+          "to": 46
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 45,
+          "id": 87,
+          "to": 55
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 46,
+          "id": 88,
+          "to": 47
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 46,
+          "id": 89,
+          "to": 56
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 47,
+          "id": 90,
+          "to": 48
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 47,
+          "id": 91,
+          "to": 57
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 48,
+          "id": 92,
+          "to": 49
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 48,
+          "id": 93,
+          "to": 58
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 49,
+          "id": 94,
+          "to": 59
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 50,
+          "id": 95,
+          "to": 51
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 50,
+          "id": 96,
+          "to": 60
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 51,
+          "id": 97,
+          "to": 52
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 51,
+          "id": 98,
+          "to": 61
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 52,
+          "id": 99,
+          "to": 53
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 52,
+          "id": 100,
+          "to": 62
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 53,
+          "id": 101,
+          "to": 54
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 53,
+          "id": 102,
+          "to": 63
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 54,
+          "id": 103,
+          "to": 55
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 54,
+          "id": 104,
+          "to": 64
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 55,
+          "id": 105,
+          "to": 56
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 55,
+          "id": 106,
+          "to": 65
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 56,
+          "id": 107,
+          "to": 57
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 56,
+          "id": 108,
+          "to": 66
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 57,
+          "id": 109,
+          "to": 58
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 57,
+          "id": 110,
+          "to": 67
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 58,
+          "id": 111,
+          "to": 59
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 58,
+          "id": 112,
+          "to": 68
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 59,
+          "id": 113,
+          "to": 69
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 60,
+          "id": 114,
+          "to": 61
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 60,
+          "id": 115,
+          "to": 70
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 61,
+          "id": 116,
+          "to": 62
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 61,
+          "id": 117,
+          "to": 71
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 62,
+          "id": 118,
+          "to": 63
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 62,
+          "id": 119,
+          "to": 72
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 63,
+          "id": 120,
+          "to": 64
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 63,
+          "id": 121,
+          "to": 73
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 64,
+          "id": 122,
+          "to": 65
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 64,
+          "id": 123,
+          "to": 74
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 65,
+          "id": 124,
+          "to": 66
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 65,
+          "id": 125,
+          "to": 75
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 66,
+          "id": 126,
+          "to": 67
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 66,
+          "id": 127,
+          "to": 76
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 67,
+          "id": 128,
+          "to": 68
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 67,
+          "id": 129,
+          "to": 77
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 68,
+          "id": 130,
+          "to": 69
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 68,
+          "id": 131,
+          "to": 78
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 69,
+          "id": 132,
+          "to": 79
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 70,
+          "id": 133,
+          "to": 71
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 70,
+          "id": 134,
+          "to": 80
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 71,
+          "id": 135,
+          "to": 72
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 71,
+          "id": 136,
+          "to": 81
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 72,
+          "id": 137,
+          "to": 73
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 72,
+          "id": 138,
+          "to": 82
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 73,
+          "id": 139,
+          "to": 74
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 73,
+          "id": 140,
+          "to": 83
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 74,
+          "id": 141,
+          "to": 75
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 74,
+          "id": 142,
+          "to": 84
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 75,
+          "id": 143,
+          "to": 76
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 75,
+          "id": 144,
+          "to": 85
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 76,
+          "id": 145,
+          "to": 77
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 76,
+          "id": 146,
+          "to": 86
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 77,
+          "id": 147,
+          "to": 87
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 78,
+          "id": 148,
+          "to": 79
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 78,
+          "id": 149,
+          "to": 88
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 79,
+          "id": 150,
+          "to": 89
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 80,
+          "id": 151,
+          "to": 81
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 80,
+          "id": 152,
+          "to": 90
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 81,
+          "id": 153,
+          "to": 82
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 81,
+          "id": 154,
+          "to": 91
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 82,
+          "id": 155,
+          "to": 83
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 82,
+          "id": 156,
+          "to": 92
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 83,
+          "id": 157,
+          "to": 84
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 83,
+          "id": 158,
+          "to": 93
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 84,
+          "id": 159,
+          "to": 85
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 84,
+          "id": 160,
+          "to": 94
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 85,
+          "id": 161,
+          "to": 86
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 85,
+          "id": 162,
+          "to": 95
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 86,
+          "id": 163,
+          "to": 87
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 86,
+          "id": 164,
+          "to": 96
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 87,
+          "id": 165,
+          "to": 88
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 87,
+          "id": 166,
+          "to": 97
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 88,
+          "id": 167,
+          "to": 89
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 88,
+          "id": 168,
+          "to": 98
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 89,
+          "id": 169,
+          "to": 99
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 90,
+          "id": 170,
+          "to": 91
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 91,
+          "id": 171,
+          "to": 92
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 92,
+          "id": 172,
+          "to": 93
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 93,
+          "id": 173,
+          "to": 94
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 94,
+          "id": 174,
+          "to": 95
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 95,
+          "id": 175,
+          "to": 96
+        },
+        {
+          "closed": false,
+          "cost": 4,
+          "from": 96,
+          "id": 176,
+          "to": 97
+        },
+        {
+          "closed": false,
+          "cost": 5,
+          "from": 97,
+          "id": 177,
+          "to": 98
+        },
+        {
+          "closed": false,
+          "cost": 6,
+          "from": 98,
+          "id": 178,
+          "to": 99
+        }
+      ],
+      "stations": [
+        {
+          "available": true,
+          "district": 0,
+          "id": 0,
+          "name": "North Medical",
+          "node": 0,
+          "type": "ambulance"
+        },
+        {
+          "available": true,
+          "district": 2,
+          "id": 1,
+          "name": "South Fire & Rescue",
+          "node": 99,
+          "type": "fire_truck"
+        },
+        {
+          "available": true,
+          "district": 3,
+          "id": 2,
+          "name": "Central Medical",
+          "node": 90,
+          "type": "ambulance"
+        },
+        {
+          "available": true,
+          "district": 1,
+          "id": 3,
+          "name": "East Fire & Rescue",
+          "node": 9,
+          "type": "fire_truck"
+        }
+      ]
+    },
+    "networkRevision": 0,
+    "networkSignature": "9871b345f3ff8009",
+    "networkVersion": "grid-v2",
+    "outcome": "completed",
+    "policyVersion": 1,
+    "rows": [
+      {
+        "addedNodes": [],
+        "coverage": 0.4,
+        "covered": 24,
+        "districts": [
+          {
+            "coverage": 0.5,
+            "covered": 8,
+            "district": 0,
+            "samples": 16
+          },
+          {
+            "coverage": 0.21428571428571427,
+            "covered": 3,
+            "district": 1,
+            "samples": 14
+          },
+          {
+            "coverage": 0.5,
+            "covered": 7,
+            "district": 2,
+            "samples": 14
+          },
+          {
+            "coverage": 0.375,
+            "covered": 6,
+            "district": 3,
+            "samples": 16
+          }
+        ],
+        "meanTravel": 29,
+        "points": [
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 2,
+            "id": 1,
+            "node": 87,
+            "type": "fire"
+          },
+          {
+            "cost": 53,
+            "covered": false,
+            "district": 3,
+            "id": 2,
+            "node": 70,
+            "type": "fire"
+          },
+          {
+            "cost": 22,
+            "covered": true,
+            "district": 0,
+            "id": 3,
+            "node": 23,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 1,
+            "id": 4,
+            "node": 9,
+            "type": "fire"
+          },
+          {
+            "cost": 45,
+            "covered": false,
+            "district": 3,
+            "id": 5,
+            "node": 90,
+            "type": "fire"
+          },
+          {
+            "cost": 30,
+            "covered": false,
+            "district": 1,
+            "id": 6,
+            "node": 6,
+            "type": "medical"
+          },
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 1,
+            "id": 7,
+            "node": 28,
+            "type": "fire"
+          },
+          {
+            "cost": 29,
+            "covered": false,
+            "district": 3,
+            "id": 8,
+            "node": 84,
+            "type": "fire"
+          },
+          {
+            "cost": 36,
+            "covered": false,
+            "district": 3,
+            "id": 9,
+            "node": 54,
+            "type": "medical"
+          },
+          {
+            "cost": 41,
+            "covered": false,
+            "district": 0,
+            "id": 10,
+            "node": 1,
+            "type": "fire"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 3,
+            "id": 11,
+            "node": 92,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 3,
+            "id": 12,
+            "node": 93,
+            "type": "medical"
+          },
+          {
+            "cost": 28,
+            "covered": false,
+            "district": 3,
+            "id": 13,
+            "node": 52,
+            "type": "medical"
+          },
+          {
+            "cost": 53,
+            "covered": false,
+            "district": 2,
+            "id": 14,
+            "node": 79,
+            "type": "medical"
+          },
+          {
+            "cost": 48,
+            "covered": false,
+            "district": 1,
+            "id": 15,
+            "node": 19,
+            "type": "medical"
+          },
+          {
+            "cost": 29,
+            "covered": false,
+            "district": 1,
+            "id": 16,
+            "node": 15,
+            "type": "medical"
+          },
+          {
+            "cost": 36,
+            "covered": false,
+            "district": 1,
+            "id": 17,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 36,
+            "covered": false,
+            "district": 1,
+            "id": 18,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 1,
+            "id": 19,
+            "node": 8,
+            "type": "fire"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 3,
+            "id": 20,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 53,
+            "covered": false,
+            "district": 0,
+            "id": 21,
+            "node": 31,
+            "type": "fire"
+          },
+          {
+            "cost": 28,
+            "covered": false,
+            "district": 2,
+            "id": 22,
+            "node": 85,
+            "type": "medical"
+          },
+          {
+            "cost": 44,
+            "covered": false,
+            "district": 1,
+            "id": 23,
+            "node": 18,
+            "type": "medical"
+          },
+          {
+            "cost": 28,
+            "covered": false,
+            "district": 3,
+            "id": 24,
+            "node": 74,
+            "type": "medical"
+          },
+          {
+            "cost": 27,
+            "covered": false,
+            "district": 0,
+            "id": 25,
+            "node": 24,
+            "type": "medical"
+          },
+          {
+            "cost": 39,
+            "covered": false,
+            "district": 1,
+            "id": 26,
+            "node": 8,
+            "type": "medical"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 0,
+            "id": 27,
+            "node": 41,
+            "type": "medical"
+          },
+          {
+            "cost": 38,
+            "covered": false,
+            "district": 3,
+            "id": 28,
+            "node": 73,
+            "type": "fire"
+          },
+          {
+            "cost": 56,
+            "covered": false,
+            "district": 0,
+            "id": 29,
+            "node": 41,
+            "type": "fire"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 0,
+            "id": 30,
+            "node": 4,
+            "type": "medical"
+          },
+          {
+            "cost": 36,
+            "covered": false,
+            "district": 1,
+            "id": 31,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 45,
+            "covered": false,
+            "district": 1,
+            "id": 32,
+            "node": 9,
+            "type": "medical"
+          },
+          {
+            "cost": 45,
+            "covered": false,
+            "district": 2,
+            "id": 33,
+            "node": 56,
+            "type": "medical"
+          },
+          {
+            "cost": 61,
+            "covered": false,
+            "district": 0,
+            "id": 34,
+            "node": 40,
+            "type": "fire"
+          },
+          {
+            "cost": 30,
+            "covered": false,
+            "district": 0,
+            "id": 35,
+            "node": 43,
+            "type": "medical"
+          },
+          {
+            "cost": 61,
+            "covered": false,
+            "district": 3,
+            "id": 36,
+            "node": 50,
+            "type": "fire"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 3,
+            "id": 37,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 3,
+            "id": 38,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 2,
+            "id": 39,
+            "node": 98,
+            "type": "fire"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 2,
+            "id": 40,
+            "node": 58,
+            "type": "fire"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 0,
+            "id": 41,
+            "node": 10,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 0,
+            "id": 42,
+            "node": 3,
+            "type": "medical"
+          },
+          {
+            "cost": 40,
+            "covered": false,
+            "district": 2,
+            "id": 43,
+            "node": 55,
+            "type": "medical"
+          },
+          {
+            "cost": 33,
+            "covered": false,
+            "district": 2,
+            "id": 44,
+            "node": 56,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 45,
+            "node": 96,
+            "type": "fire"
+          },
+          {
+            "cost": 18,
+            "covered": true,
+            "district": 2,
+            "id": 46,
+            "node": 77,
+            "type": "fire"
+          },
+          {
+            "cost": 33,
+            "covered": false,
+            "district": 2,
+            "id": 47,
+            "node": 56,
+            "type": "fire"
+          },
+          {
+            "cost": 31,
+            "covered": false,
+            "district": 0,
+            "id": 48,
+            "node": 34,
+            "type": "medical"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 0,
+            "id": 49,
+            "node": 40,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 0,
+            "id": 50,
+            "node": 11,
+            "type": "medical"
+          },
+          {
+            "cost": 31,
+            "covered": false,
+            "district": 3,
+            "id": 51,
+            "node": 64,
+            "type": "medical"
+          },
+          {
+            "cost": 26,
+            "covered": false,
+            "district": 0,
+            "id": 52,
+            "node": 42,
+            "type": "medical"
+          },
+          {
+            "cost": 13,
+            "covered": true,
+            "district": 3,
+            "id": 53,
+            "node": 71,
+            "type": "medical"
+          },
+          {
+            "cost": 11,
+            "covered": true,
+            "district": 2,
+            "id": 54,
+            "node": 97,
+            "type": "fire"
+          },
+          {
+            "cost": 27,
+            "covered": false,
+            "district": 2,
+            "id": 55,
+            "node": 75,
+            "type": "fire"
+          },
+          {
+            "cost": 39,
+            "covered": false,
+            "district": 1,
+            "id": 56,
+            "node": 8,
+            "type": "medical"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 0,
+            "id": 57,
+            "node": 1,
+            "type": "medical"
+          },
+          {
+            "cost": 46,
+            "covered": false,
+            "district": 1,
+            "id": 58,
+            "node": 28,
+            "type": "medical"
+          },
+          {
+            "cost": 28,
+            "covered": false,
+            "district": 3,
+            "id": 59,
+            "node": 74,
+            "type": "medical"
+          },
+          {
+            "cost": 18,
+            "covered": true,
+            "district": 2,
+            "id": 60,
+            "node": 77,
+            "type": "fire"
+          }
+        ],
+        "samples": 60,
+        "strategy": "baseline",
+        "travelSum": 1740,
+        "unreachable": 0
+      },
+      {
+        "addedNodes": [
+          54,
+          15
+        ],
+        "coverage": 0.95,
+        "covered": 57,
+        "districts": [
+          {
+            "coverage": 1,
+            "covered": 16,
+            "district": 0,
+            "samples": 16
+          },
+          {
+            "coverage": 1,
+            "covered": 14,
+            "district": 1,
+            "samples": 14
+          },
+          {
+            "coverage": 0.9285714285714286,
+            "covered": 13,
+            "district": 2,
+            "samples": 14
+          },
+          {
+            "coverage": 0.875,
+            "covered": 14,
+            "district": 3,
+            "samples": 16
+          }
+        ],
+        "meanTravel": 13.666666666666666,
+        "points": [
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 2,
+            "id": 1,
+            "node": 87,
+            "type": "fire"
+          },
+          {
+            "cost": 28,
+            "covered": false,
+            "district": 3,
+            "id": 2,
+            "node": 70,
+            "type": "fire"
+          },
+          {
+            "cost": 16,
+            "covered": true,
+            "district": 0,
+            "id": 3,
+            "node": 23,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 1,
+            "id": 4,
+            "node": 9,
+            "type": "fire"
+          },
+          {
+            "cost": 36,
+            "covered": false,
+            "district": 3,
+            "id": 5,
+            "node": 90,
+            "type": "fire"
+          },
+          {
+            "cost": 8,
+            "covered": true,
+            "district": 1,
+            "id": 6,
+            "node": 6,
+            "type": "medical"
+          },
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 1,
+            "id": 7,
+            "node": 28,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 3,
+            "id": 8,
+            "node": 84,
+            "type": "fire"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 3,
+            "id": 9,
+            "node": 54,
+            "type": "medical"
+          },
+          {
+            "cost": 25,
+            "covered": true,
+            "district": 0,
+            "id": 10,
+            "node": 1,
+            "type": "fire"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 3,
+            "id": 11,
+            "node": 92,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 3,
+            "id": 12,
+            "node": 93,
+            "type": "medical"
+          },
+          {
+            "cost": 11,
+            "covered": true,
+            "district": 3,
+            "id": 13,
+            "node": 52,
+            "type": "medical"
+          },
+          {
+            "cost": 32,
+            "covered": false,
+            "district": 2,
+            "id": 14,
+            "node": 79,
+            "type": "medical"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 1,
+            "id": 15,
+            "node": 19,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 1,
+            "id": 16,
+            "node": 15,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 1,
+            "id": 17,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 1,
+            "id": 18,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 1,
+            "id": 19,
+            "node": 8,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 3,
+            "id": 20,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 23,
+            "covered": true,
+            "district": 0,
+            "id": 21,
+            "node": 31,
+            "type": "fire"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 2,
+            "id": 22,
+            "node": 85,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 1,
+            "id": 23,
+            "node": 18,
+            "type": "medical"
+          },
+          {
+            "cost": 11,
+            "covered": true,
+            "district": 3,
+            "id": 24,
+            "node": 74,
+            "type": "medical"
+          },
+          {
+            "cost": 10,
+            "covered": true,
+            "district": 0,
+            "id": 25,
+            "node": 24,
+            "type": "medical"
+          },
+          {
+            "cost": 17,
+            "covered": true,
+            "district": 1,
+            "id": 26,
+            "node": 8,
+            "type": "medical"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 0,
+            "id": 27,
+            "node": 41,
+            "type": "medical"
+          },
+          {
+            "cost": 13,
+            "covered": true,
+            "district": 3,
+            "id": 28,
+            "node": 73,
+            "type": "fire"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 0,
+            "id": 29,
+            "node": 41,
+            "type": "fire"
+          },
+          {
+            "cost": 10,
+            "covered": true,
+            "district": 0,
+            "id": 30,
+            "node": 4,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 1,
+            "id": 31,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 23,
+            "covered": true,
+            "district": 1,
+            "id": 32,
+            "node": 9,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 2,
+            "id": 33,
+            "node": 56,
+            "type": "medical"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 0,
+            "id": 34,
+            "node": 40,
+            "type": "fire"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 0,
+            "id": 35,
+            "node": 43,
+            "type": "medical"
+          },
+          {
+            "cost": 21,
+            "covered": true,
+            "district": 3,
+            "id": 36,
+            "node": 50,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 3,
+            "id": 37,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 3,
+            "id": 38,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 2,
+            "id": 39,
+            "node": 98,
+            "type": "fire"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 2,
+            "id": 40,
+            "node": 58,
+            "type": "fire"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 0,
+            "id": 41,
+            "node": 10,
+            "type": "medical"
+          },
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 0,
+            "id": 42,
+            "node": 3,
+            "type": "medical"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 2,
+            "id": 43,
+            "node": 55,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 2,
+            "id": 44,
+            "node": 56,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 45,
+            "node": 96,
+            "type": "fire"
+          },
+          {
+            "cost": 18,
+            "covered": true,
+            "district": 2,
+            "id": 46,
+            "node": 77,
+            "type": "fire"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 2,
+            "id": 47,
+            "node": 56,
+            "type": "fire"
+          },
+          {
+            "cost": 10,
+            "covered": true,
+            "district": 0,
+            "id": 48,
+            "node": 34,
+            "type": "medical"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 0,
+            "id": 49,
+            "node": 40,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 0,
+            "id": 50,
+            "node": 11,
+            "type": "medical"
+          },
+          {
+            "cost": 5,
+            "covered": true,
+            "district": 3,
+            "id": 51,
+            "node": 64,
+            "type": "medical"
+          },
+          {
+            "cost": 13,
+            "covered": true,
+            "district": 0,
+            "id": 52,
+            "node": 42,
+            "type": "medical"
+          },
+          {
+            "cost": 13,
+            "covered": true,
+            "district": 3,
+            "id": 53,
+            "node": 71,
+            "type": "medical"
+          },
+          {
+            "cost": 11,
+            "covered": true,
+            "district": 2,
+            "id": 54,
+            "node": 97,
+            "type": "fire"
+          },
+          {
+            "cost": 13,
+            "covered": true,
+            "district": 2,
+            "id": 55,
+            "node": 75,
+            "type": "fire"
+          },
+          {
+            "cost": 17,
+            "covered": true,
+            "district": 1,
+            "id": 56,
+            "node": 8,
+            "type": "medical"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 0,
+            "id": 57,
+            "node": 1,
+            "type": "medical"
+          },
+          {
+            "cost": 17,
+            "covered": true,
+            "district": 1,
+            "id": 58,
+            "node": 28,
+            "type": "medical"
+          },
+          {
+            "cost": 11,
+            "covered": true,
+            "district": 3,
+            "id": 59,
+            "node": 74,
+            "type": "medical"
+          },
+          {
+            "cost": 18,
+            "covered": true,
+            "district": 2,
+            "id": 60,
+            "node": 77,
+            "type": "fire"
+          }
+        ],
+        "samples": 60,
+        "strategy": "greedy",
+        "travelSum": 820,
+        "unreachable": 0
+      },
+      {
+        "addedNodes": [
+          26,
+          74
+        ],
+        "coverage": 0.8833333333333333,
+        "covered": 53,
+        "districts": [
+          {
+            "coverage": 0.75,
+            "covered": 12,
+            "district": 0,
+            "samples": 16
+          },
+          {
+            "coverage": 1,
+            "covered": 14,
+            "district": 1,
+            "samples": 14
+          },
+          {
+            "coverage": 0.9285714285714286,
+            "covered": 13,
+            "district": 2,
+            "samples": 14
+          },
+          {
+            "coverage": 0.875,
+            "covered": 14,
+            "district": 3,
+            "samples": 16
+          }
+        ],
+        "meanTravel": 13.933333333333334,
+        "points": [
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 2,
+            "id": 1,
+            "node": 87,
+            "type": "fire"
+          },
+          {
+            "cost": 20,
+            "covered": true,
+            "district": 3,
+            "id": 2,
+            "node": 70,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 0,
+            "id": 3,
+            "node": 23,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 1,
+            "id": 4,
+            "node": 9,
+            "type": "fire"
+          },
+          {
+            "cost": 28,
+            "covered": false,
+            "district": 3,
+            "id": 5,
+            "node": 90,
+            "type": "fire"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 1,
+            "id": 6,
+            "node": 6,
+            "type": "medical"
+          },
+          {
+            "cost": 10,
+            "covered": true,
+            "district": 1,
+            "id": 7,
+            "node": 28,
+            "type": "fire"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 3,
+            "id": 8,
+            "node": 84,
+            "type": "fire"
+          },
+          {
+            "cost": 11,
+            "covered": true,
+            "district": 3,
+            "id": 9,
+            "node": 54,
+            "type": "medical"
+          },
+          {
+            "cost": 32,
+            "covered": false,
+            "district": 0,
+            "id": 10,
+            "node": 1,
+            "type": "fire"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 3,
+            "id": 11,
+            "node": 92,
+            "type": "medical"
+          },
+          {
+            "cost": 13,
+            "covered": true,
+            "district": 3,
+            "id": 12,
+            "node": 93,
+            "type": "medical"
+          },
+          {
+            "cost": 18,
+            "covered": true,
+            "district": 3,
+            "id": 13,
+            "node": 52,
+            "type": "medical"
+          },
+          {
+            "cost": 32,
+            "covered": false,
+            "district": 2,
+            "id": 14,
+            "node": 79,
+            "type": "medical"
+          },
+          {
+            "cost": 20,
+            "covered": true,
+            "district": 1,
+            "id": 15,
+            "node": 19,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 1,
+            "id": 16,
+            "node": 15,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 1,
+            "id": 17,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 1,
+            "id": 18,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 1,
+            "id": 19,
+            "node": 8,
+            "type": "fire"
+          },
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 3,
+            "id": 20,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 29,
+            "covered": false,
+            "district": 0,
+            "id": 21,
+            "node": 31,
+            "type": "fire"
+          },
+          {
+            "cost": 8,
+            "covered": true,
+            "district": 2,
+            "id": 22,
+            "node": 85,
+            "type": "medical"
+          },
+          {
+            "cost": 16,
+            "covered": true,
+            "district": 1,
+            "id": 23,
+            "node": 18,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 3,
+            "id": 24,
+            "node": 74,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 0,
+            "id": 25,
+            "node": 24,
+            "type": "medical"
+          },
+          {
+            "cost": 18,
+            "covered": true,
+            "district": 1,
+            "id": 26,
+            "node": 8,
+            "type": "medical"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 0,
+            "id": 27,
+            "node": 41,
+            "type": "medical"
+          },
+          {
+            "cost": 5,
+            "covered": true,
+            "district": 3,
+            "id": 28,
+            "node": 73,
+            "type": "fire"
+          },
+          {
+            "cost": 26,
+            "covered": false,
+            "district": 0,
+            "id": 29,
+            "node": 41,
+            "type": "fire"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 0,
+            "id": 30,
+            "node": 4,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 1,
+            "id": 31,
+            "node": 26,
+            "type": "medical"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 1,
+            "id": 32,
+            "node": 9,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 33,
+            "node": 56,
+            "type": "medical"
+          },
+          {
+            "cost": 31,
+            "covered": false,
+            "district": 0,
+            "id": 34,
+            "node": 40,
+            "type": "fire"
+          },
+          {
+            "cost": 20,
+            "covered": true,
+            "district": 0,
+            "id": 35,
+            "node": 43,
+            "type": "medical"
+          },
+          {
+            "cost": 28,
+            "covered": false,
+            "district": 3,
+            "id": 36,
+            "node": 50,
+            "type": "fire"
+          },
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 3,
+            "id": 37,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 3,
+            "id": 38,
+            "node": 62,
+            "type": "medical"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 2,
+            "id": 39,
+            "node": 98,
+            "type": "fire"
+          },
+          {
+            "cost": 23,
+            "covered": true,
+            "district": 2,
+            "id": 40,
+            "node": 58,
+            "type": "fire"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 0,
+            "id": 41,
+            "node": 10,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 0,
+            "id": 42,
+            "node": 3,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 43,
+            "node": 55,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 44,
+            "node": 56,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 45,
+            "node": 96,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 46,
+            "node": 77,
+            "type": "fire"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 47,
+            "node": 56,
+            "type": "fire"
+          },
+          {
+            "cost": 14,
+            "covered": true,
+            "district": 0,
+            "id": 48,
+            "node": 34,
+            "type": "medical"
+          },
+          {
+            "cost": 19,
+            "covered": true,
+            "district": 0,
+            "id": 49,
+            "node": 40,
+            "type": "medical"
+          },
+          {
+            "cost": 9,
+            "covered": true,
+            "district": 0,
+            "id": 50,
+            "node": 11,
+            "type": "medical"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 3,
+            "id": 51,
+            "node": 64,
+            "type": "medical"
+          },
+          {
+            "cost": 24,
+            "covered": true,
+            "district": 0,
+            "id": 52,
+            "node": 42,
+            "type": "medical"
+          },
+          {
+            "cost": 13,
+            "covered": true,
+            "district": 3,
+            "id": 53,
+            "node": 71,
+            "type": "medical"
+          },
+          {
+            "cost": 11,
+            "covered": true,
+            "district": 2,
+            "id": 54,
+            "node": 97,
+            "type": "fire"
+          },
+          {
+            "cost": 6,
+            "covered": true,
+            "district": 2,
+            "id": 55,
+            "node": 75,
+            "type": "fire"
+          },
+          {
+            "cost": 18,
+            "covered": true,
+            "district": 1,
+            "id": 56,
+            "node": 8,
+            "type": "medical"
+          },
+          {
+            "cost": 4,
+            "covered": true,
+            "district": 0,
+            "id": 57,
+            "node": 1,
+            "type": "medical"
+          },
+          {
+            "cost": 10,
+            "covered": true,
+            "district": 1,
+            "id": 58,
+            "node": 28,
+            "type": "medical"
+          },
+          {
+            "cost": 0,
+            "covered": true,
+            "district": 3,
+            "id": 59,
+            "node": 74,
+            "type": "medical"
+          },
+          {
+            "cost": 15,
+            "covered": true,
+            "district": 2,
+            "id": 60,
+            "node": 77,
+            "type": "fire"
+          }
+        ],
+        "samples": 60,
+        "strategy": "simple",
+        "travelSum": 836,
+        "unreachable": 0
+      }
+    ],
+    "sampleSignature": "ba9b5429ff85d05f",
+    "sourceRun": 201,
+    "sourceTime": 0
+  },
+  "browserErrors": []
+}

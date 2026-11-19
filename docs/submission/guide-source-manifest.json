@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-19",
+  "pages": 66,
+  "sources": {
+    "backend/include/simulation.hpp": {
+      "sha256": "cc34e8eef640373cca798285381b0bbed3d2a99685aa825077cd9e161e0e96fb",
+      "lines": 137
+    },
+    "backend/include/structures.hpp": {
+      "sha256": "d12a30a86baf7bf71cc7750c29ce299ca9ba630f193f78d058cb96c054a9e041",
+      "lines": 322
+    },
+    "backend/src/simulation.cpp": {
+      "sha256": "2d10ef4a92ed9c33222abde020cf507e1d6a2eacce5ded49dfebd403724d5525",
+      "lines": 955
+    },
+    "backend/src/vehicle_return.cpp": {
+      "sha256": "bd8c383c0e0f79ae073b068be1dab4a4ac4dcb2d1f1e9ba7d1f0d58c5cac980a",
+      "lines": 79
+    },
+    "backend/src/traffic.cpp": {
+      "sha256": "88f3ca953d05eb651ce5a7f27d9b9945b21a1f6134b066fcd35ceeddf2dc93c4",
+      "lines": 83
+    },
+    "backend/src/replay.cpp": {
+      "sha256": "923f726e9c11c435e7467ce0d6758caa43fc23975d43ee5cec1341124ffd484e",
+      "lines": 129
+    },
+    "backend/src/benchmark.cpp": {
+      "sha256": "7240035bcc9561a5a9e96951cd0e547428020fd57f61b5b8ff8f09605324a0fc",
+      "lines": 213
+    },
+    "backend/src/coverage.cpp": {
+      "sha256": "a9818a3e8186968d11a6d342f3fe865f22e362265a13837b50732dfab127c097",
+      "lines": 183
+    },
+    "frontend/src/types.ts": {
+      "sha256": "7f0cf6a366e8f95730a2e00843a3ff5ae3bca044083aa20d48d71b4430994fcf",
+      "lines": 274
+    },
+    "ai/analysis.mjs": {
+      "sha256": "7e722ffa0c13a487bae0f93ca42e792ea39c0c5bc66bb094eb4e5c18103c5172",
+      "lines": 37
+    }
+  }
+}

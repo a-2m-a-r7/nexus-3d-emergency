@@ -1,0 +1,4467 @@
+[
+  {
+    "configuration": {
+      "duration": 180,
+      "dynamicTraffic": true,
+      "interval": 6,
+      "scenario": "normal",
+      "seeds": [
+        42,
+        202,
+        404
+      ],
+      "startDelay": 1
+    },
+    "created": "2026-10-22 21:41:01",
+    "definitions": {
+      "completionRate": "resolved divided by all generated incidents; null with no incidents",
+      "districtCoverage": "arrivals divided by incidents in district; null without incidents",
+      "executionMs": "measured initialization plus fixed-step execution elapsed time; not reproducible outcome data",
+      "response": "arrival minus creation, among arrivals; median midpoint, P95 nearest rank",
+      "unreachable": "pending incidents whose current reason is unreachable",
+      "unserved": "pending incidents at horizon; active assignments reported separately",
+      "utilization": "busy comparison/travel/service/return/blocked seconds divided by fleet simulated seconds"
+    },
+    "engine": "nexus-3.0.0",
+    "experimentId": 17,
+    "failureCases": [
+      {
+        "policy": "nearest_cost",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 17
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 18
+      },
+      {
+        "policy": "first_available",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "first_available",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 17
+      },
+      {
+        "policy": "first_available",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 18
+      }
+    ],
+    "kind": "benchmark",
+    "networkVersion": "grid-v2",
+    "outcome": "completed",
+    "policyVersion": 1,
+    "rows": [
+      {
+        "active": 4,
+        "completionRate": 0.3333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 28.400000000000347,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 41.17499999999873,
+            "coverage": 0.4,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 3
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 67.29999999999816,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 117.9549,
+        "incidentSignature": "e257a39faf2b82dc",
+        "meanResponse": 47.61999999999879,
+        "medianResponse": 53.14999999999911,
+        "networkRevision": 12,
+        "p95Response": 108.99999999999659,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 10,
+        "responseSamples": 10,
+        "responseTimes": [
+          13.899999999999963,
+          58.90000000000054,
+          28.400000000000347,
+          0,
+          108.99999999999659,
+          48.399999999999594,
+          57.89999999999863,
+          35.899999999999025,
+          65.3999999999965,
+          58.399999999996695
+        ],
+        "scenario": "normal",
+        "seed": 42,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.8894444444444471
+      },
+      {
+        "active": 5,
+        "completionRate": 0.26666666666666666,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 49.6499999999995,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 56.23333333333236,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 55.89999999999684,
+            "coverage": 0.16666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 81.89999999999822,
+            "coverage": 0.42857142857142855,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 108.4308,
+        "incidentSignature": "8d8d51fd175ad51a",
+        "meanResponse": 63.28888888888751,
+        "medianResponse": 65.39999999999863,
+        "networkRevision": 12,
+        "p95Response": 129.89999999999412,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 8,
+        "responseSamples": 9,
+        "responseTimes": [
+          48.90000000000044,
+          66.90000000000009,
+          34.90000000000044,
+          26.400000000000375,
+          72.89999999999863,
+          65.39999999999863,
+          68.39999999999803,
+          129.89999999999412,
+          55.89999999999684
+        ],
+        "scenario": "normal",
+        "seed": 202,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 17,
+        "utilization": 0.9116666666666688
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 50.89999999999722,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 17.599999999999113,
+            "coverage": 0.6,
+            "district": 2,
+            "total": 5
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 54.39999999999901,
+            "coverage": 0.25,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 105.353,
+        "incidentSignature": "54f7dfce95592a25",
+        "meanResponse": 38.799999999998796,
+        "medianResponse": 46.89999999999735,
+        "networkRevision": 12,
+        "p95Response": 65.3999999999963,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          45.90000000000049,
+          31.40000000000039,
+          51.90000000000025,
+          0,
+          54.89999999999709,
+          65.3999999999963,
+          46.89999999999735,
+          46.89999999999735
+        ],
+        "scenario": "normal",
+        "seed": 404,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.689537037037043
+      },
+      {
+        "active": 4,
+        "completionRate": 0.3333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 28.400000000000347,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 41.17499999999873,
+            "coverage": 0.4,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 3
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 67.29999999999816,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 112.2349,
+        "incidentSignature": "e257a39faf2b82dc",
+        "meanResponse": 47.61999999999879,
+        "medianResponse": 53.14999999999911,
+        "networkRevision": 12,
+        "p95Response": 108.99999999999659,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 10,
+        "responseSamples": 10,
+        "responseTimes": [
+          13.899999999999963,
+          58.90000000000054,
+          28.400000000000347,
+          0,
+          108.99999999999659,
+          48.399999999999594,
+          57.89999999999863,
+          35.899999999999025,
+          65.3999999999965,
+          58.399999999996695
+        ],
+        "scenario": "normal",
+        "seed": 42,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.8894444444444471
+      },
+      {
+        "active": 5,
+        "completionRate": 0.26666666666666666,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 78.3999999999977,
+            "coverage": 0.42857142857142855,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 48.899999999999444,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 59.89999999999661,
+            "coverage": 0.16666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 83.8999999999982,
+            "coverage": 0.42857142857142855,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 133.5683,
+        "incidentSignature": "8d8d51fd175ad51a",
+        "meanResponse": 69.34999999999825,
+        "medianResponse": 63.39999999999835,
+        "networkRevision": 12,
+        "p95Response": 131.899999999994,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 8,
+        "responseSamples": 10,
+        "responseTimes": [
+          52.900000000000496,
+          66.90000000000009,
+          43.90000000000057,
+          36.900000000000524,
+          72.89999999999863,
+          23.90000000000034,
+          78.89999999999743,
+          131.899999999994,
+          125.39999999999395,
+          59.89999999999661
+        ],
+        "scenario": "normal",
+        "seed": 202,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 17,
+        "utilization": 0.9116666666666688
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 73.14999999999597,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 13.59999999999934,
+            "coverage": 0.6,
+            "district": 2,
+            "total": 5
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 52.399999999999146,
+            "coverage": 0.25,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 131.3089,
+        "incidentSignature": "54f7dfce95592a25",
+        "meanResponse": 41.74444444444308,
+        "medianResponse": 39.90000000000057,
+        "networkRevision": 12,
+        "p95Response": 89.39999999999515,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          51.900000000000574,
+          31.40000000000039,
+          39.90000000000057,
+          0,
+          89.39999999999515,
+          65.3999999999963,
+          56.89999999999678,
+          34.89999999999803
+        ],
+        "scenario": "normal",
+        "seed": 404,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.6895370370370418
+      }
+    ],
+    "summary": [
+      {
+        "completionRate": 0.3,
+        "meanResponse": 49.82142857142731,
+        "medianResponse": 50.40000000000035,
+        "p95Response": 108.99999999999659,
+        "policy": "nearest_cost",
+        "resolved": 27,
+        "responseSamples": 28,
+        "total": 90,
+        "unreachable": 0,
+        "unserved": 51,
+        "utilization": 0.8302160493826923
+      },
+      {
+        "completionRate": 0.3,
+        "meanResponse": 53.289655172412346,
+        "medianResponse": 52.900000000000496,
+        "p95Response": 125.39999999999395,
+        "policy": "first_available",
+        "resolved": 27,
+        "responseSamples": 29,
+        "total": 90,
+        "unreachable": 0,
+        "unserved": 51,
+        "utilization": 0.8302160493826918
+      }
+    ]
+  },
+  {
+    "configuration": {
+      "duration": 180,
+      "dynamicTraffic": true,
+      "interval": 6,
+      "scenario": "simultaneous",
+      "seeds": [
+        42,
+        202,
+        404
+      ],
+      "startDelay": 1
+    },
+    "created": "2026-10-22 21:41:02",
+    "definitions": {
+      "completionRate": "resolved divided by all generated incidents; null with no incidents",
+      "districtCoverage": "arrivals divided by incidents in district; null without incidents",
+      "executionMs": "measured initialization plus fixed-step execution elapsed time; not reproducible outcome data",
+      "response": "arrival minus creation, among arrivals; median midpoint, P95 nearest rank",
+      "unreachable": "pending incidents whose current reason is unreachable",
+      "unserved": "pending incidents at horizon; active assignments reported separately",
+      "utilization": "busy comparison/travel/service/return/blocked seconds divided by fleet simulated seconds"
+    },
+    "engine": "nexus-3.0.0",
+    "experimentId": 18,
+    "failureCases": [
+      {
+        "policy": "nearest_cost",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 23
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 24
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 22
+      },
+      {
+        "policy": "first_available",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 21
+      },
+      {
+        "policy": "first_available",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 24
+      },
+      {
+        "policy": "first_available",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 22
+      }
+    ],
+    "kind": "benchmark",
+    "networkVersion": "grid-v2",
+    "outcome": "completed",
+    "policyVersion": 1,
+    "rows": [
+      {
+        "active": 3,
+        "completionRate": 0.3157894736842105,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 50.33333333333334,
+            "coverage": 0.3333333333333333,
+            "district": 0,
+            "total": 9
+          },
+          {
+            "arrivals": 5,
+            "averageResponse": 67.75999999999839,
+            "coverage": 0.4166666666666667,
+            "district": 1,
+            "total": 12
+          },
+          {
+            "arrivals": 0,
+            "averageResponse": null,
+            "coverage": 0,
+            "district": 2,
+            "total": 4
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 48.77499999999935,
+            "coverage": 0.3076923076923077,
+            "district": 3,
+            "total": 13
+          }
+        ],
+        "duration": 180,
+        "executionMs": 157.0256,
+        "incidentSignature": "eb435f829e19ff9a",
+        "meanResponse": 57.074999999999115,
+        "medianResponse": 58.50000000000042,
+        "networkRevision": 12,
+        "p95Response": 115.5999999999977,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 12,
+        "responseSamples": 12,
+        "responseTimes": [
+          13.999999999999966,
+          29.000000000000142,
+          115.5999999999977,
+          59.00000000000057,
+          53.00000000000048,
+          0.1,
+          78.99999999999979,
+          58.00000000000027,
+          74.09999999999899,
+          82.09999999999725,
+          82.99999999999636,
+          37.999999999997854
+        ],
+        "scenario": "simultaneous",
+        "seed": 42,
+        "total": 38,
+        "unreachable": 0,
+        "unserved": 23,
+        "utilization": 1
+      },
+      {
+        "active": 3,
+        "completionRate": 0.2894736842105263,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 64.9999999999989,
+            "coverage": 0.3333333333333333,
+            "district": 0,
+            "total": 9
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 61.666666666665186,
+            "coverage": 0.25,
+            "district": 1,
+            "total": 12
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 58.99999999999666,
+            "coverage": 0.14285714285714285,
+            "district": 2,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 43.05000000000041,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 178.0426,
+        "incidentSignature": "bd6e765494e22ff4",
+        "meanResponse": 55.56363636363551,
+        "medianResponse": 58.99999999999666,
+        "networkRevision": 12,
+        "p95Response": 108.99999999999616,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 11,
+        "responseSamples": 11,
+        "responseTimes": [
+          13.999999999999966,
+          29.000000000000142,
+          59.00000000000057,
+          53.00000000000048,
+          0.1,
+          78.99999999999979,
+          60.1000000000006,
+          101.99999999999697,
+          108.99999999999616,
+          46.99999999999925,
+          58.99999999999666
+        ],
+        "scenario": "simultaneous",
+        "seed": 202,
+        "total": 38,
+        "unreachable": 0,
+        "unserved": 24,
+        "utilization": 1
+      },
+      {
+        "active": 4,
+        "completionRate": 0.3157894736842105,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 49.366666666665544,
+            "coverage": 0.3333333333333333,
+            "district": 0,
+            "total": 9
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 29.000000000000142,
+            "coverage": 0.125,
+            "district": 1,
+            "total": 8
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 128.99999999999528,
+            "coverage": 0.6666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 6,
+            "averageResponse": 45.86666666666639,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 15
+          }
+        ],
+        "duration": 180,
+        "executionMs": 116.0427,
+        "incidentSignature": "5f560d0441bb5275",
+        "meanResponse": 69.16428571428402,
+        "medianResponse": 57.049999999998725,
+        "networkRevision": 12,
+        "p95Response": 164.9999999999949,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 12,
+        "responseSamples": 14,
+        "responseTimes": [
+          13.999999999999966,
+          29.000000000000142,
+          59.00000000000057,
+          53.00000000000048,
+          164.9999999999949,
+          0.1,
+          78.99999999999979,
+          130.9999999999968,
+          50.10000000000055,
+          70.99999999999916,
+          138.99999999999403,
+          41.99999999999761,
+          55.09999999999688,
+          80.99999999999541
+        ],
+        "scenario": "simultaneous",
+        "seed": 404,
+        "total": 38,
+        "unreachable": 0,
+        "unserved": 22,
+        "utilization": 1
+      },
+      {
+        "active": 4,
+        "completionRate": 0.34210526315789475,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 35.50000000000015,
+            "coverage": 0.3333333333333333,
+            "district": 0,
+            "total": 9
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 63.399999999998656,
+            "coverage": 0.3333333333333333,
+            "district": 1,
+            "total": 12
+          },
+          {
+            "arrivals": 0,
+            "averageResponse": null,
+            "coverage": 0,
+            "district": 2,
+            "total": 4
+          },
+          {
+            "arrivals": 6,
+            "averageResponse": 62.266666666665365,
+            "coverage": 0.46153846153846156,
+            "district": 3,
+            "total": 13
+          }
+        ],
+        "duration": 180,
+        "executionMs": 113.0307,
+        "incidentSignature": "eb435f829e19ff9a",
+        "meanResponse": 56.438461538460565,
+        "medianResponse": 56.000000000000526,
+        "networkRevision": 12,
+        "p95Response": 122.59999999999454,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 13,
+        "responseSamples": 13,
+        "responseTimes": [
+          13.999999999999966,
+          59.00000000000057,
+          59.00000000000057,
+          45.00000000000037,
+          56.000000000000526,
+          34.50000000000022,
+          58.00000000000027,
+          74.59999999999896,
+          81.99999999999726,
+          122.59999999999454,
+          54.99999999999794,
+          35.99999999999817,
+          37.999999999997854
+        ],
+        "scenario": "simultaneous",
+        "seed": 42,
+        "total": 38,
+        "unreachable": 0,
+        "unserved": 21,
+        "utilization": 1
+      },
+      {
+        "active": 3,
+        "completionRate": 0.2894736842105263,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 50.33333333333238,
+            "coverage": 0.3333333333333333,
+            "district": 0,
+            "total": 9
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 81.33333333333144,
+            "coverage": 0.25,
+            "district": 1,
+            "total": 12
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 50.9999999999971,
+            "coverage": 0.14285714285714285,
+            "district": 2,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 63.000000000000114,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 108.346,
+        "incidentSignature": "bd6e765494e22ff4",
+        "meanResponse": 63.45454545454445,
+        "medianResponse": 59.00000000000057,
+        "networkRevision": 12,
+        "p95Response": 102.49999999999694,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 11,
+        "responseSamples": 11,
+        "responseTimes": [
+          13.999999999999966,
+          59.00000000000057,
+          59.00000000000057,
+          45.00000000000037,
+          56.000000000000526,
+          34.50000000000022,
+          91.99999999999899,
+          102.49999999999694,
+          92.99999999999706,
+          91.9999999999967,
+          50.9999999999971
+        ],
+        "scenario": "simultaneous",
+        "seed": 202,
+        "total": 38,
+        "unreachable": 0,
+        "unserved": 24,
+        "utilization": 1
+      },
+      {
+        "active": 4,
+        "completionRate": 0.3157894736842105,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 30.499999999999247,
+            "coverage": 0.3333333333333333,
+            "district": 0,
+            "total": 9
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 59.00000000000057,
+            "coverage": 0.125,
+            "district": 1,
+            "total": 8
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 115.62499999999605,
+            "coverage": 0.6666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 6,
+            "averageResponse": 52.99999999999928,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 15
+          }
+        ],
+        "duration": 180,
+        "executionMs": 159.5459,
+        "incidentSignature": "5f560d0441bb5275",
+        "meanResponse": 66.49999999999844,
+        "medianResponse": 57.50000000000055,
+        "networkRevision": 12,
+        "p95Response": 148.99999999999582,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 12,
+        "responseSamples": 14,
+        "responseTimes": [
+          13.999999999999966,
+          59.00000000000057,
+          59.00000000000057,
+          45.00000000000037,
+          148.99999999999582,
+          56.000000000000526,
+          34.50000000000022,
+          131.49999999999676,
+          70.99999999999916,
+          138.99999999999403,
+          13.999999999999204,
+          42.999999999997556,
+          42.99999999999757,
+          72.99999999999586
+        ],
+        "scenario": "simultaneous",
+        "seed": 404,
+        "total": 38,
+        "unreachable": 0,
+        "unserved": 22,
+        "utilization": 1
+      }
+    ],
+    "summary": [
+      {
+        "completionRate": 0.30701754385964913,
+        "meanResponse": 61.19999999999882,
+        "medianResponse": 58.99999999999666,
+        "p95Response": 138.99999999999403,
+        "policy": "nearest_cost",
+        "resolved": 35,
+        "responseSamples": 37,
+        "total": 114,
+        "unreachable": 0,
+        "unserved": 69,
+        "utilization": 0.999999999999967
+      },
+      {
+        "completionRate": 0.3157894736842105,
+        "meanResponse": 62.1763157894725,
+        "medianResponse": 57.0000000000004,
+        "p95Response": 138.99999999999403,
+        "policy": "first_available",
+        "resolved": 36,
+        "responseSamples": 38,
+        "total": 114,
+        "unreachable": 0,
+        "unserved": 67,
+        "utilization": 0.999999999999967
+      }
+    ]
+  },
+  {
+    "configuration": {
+      "duration": 180,
+      "dynamicTraffic": true,
+      "interval": 6,
+      "scenario": "main_closure",
+      "seeds": [
+        42,
+        202,
+        404
+      ],
+      "startDelay": 1
+    },
+    "created": "2026-10-22 21:41:03",
+    "definitions": {
+      "completionRate": "resolved divided by all generated incidents; null with no incidents",
+      "districtCoverage": "arrivals divided by incidents in district; null without incidents",
+      "executionMs": "measured initialization plus fixed-step execution elapsed time; not reproducible outcome data",
+      "response": "arrival minus creation, among arrivals; median midpoint, P95 nearest rank",
+      "unreachable": "pending incidents whose current reason is unreachable",
+      "unserved": "pending incidents at horizon; active assignments reported separately",
+      "utilization": "busy comparison/travel/service/return/blocked seconds divided by fleet simulated seconds"
+    },
+    "engine": "nexus-3.0.0",
+    "experimentId": 19,
+    "failureCases": [
+      {
+        "policy": "nearest_cost",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 18
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 18
+      },
+      {
+        "policy": "first_available",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "first_available",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 18
+      },
+      {
+        "policy": "first_available",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 18
+      }
+    ],
+    "kind": "benchmark",
+    "networkVersion": "grid-v2",
+    "outcome": "completed",
+    "policyVersion": 1,
+    "rows": [
+      {
+        "active": 4,
+        "completionRate": 0.3333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 29.900000000000368,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 41.17499999999873,
+            "coverage": 0.4,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 3
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 68.17499999999811,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 155.3815,
+        "incidentSignature": "e257a39faf2b82dc",
+        "meanResponse": 48.11999999999877,
+        "medianResponse": 53.14999999999911,
+        "networkRevision": 17,
+        "p95Response": 108.99999999999659,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 10,
+        "responseSamples": 10,
+        "responseTimes": [
+          13.899999999999963,
+          58.90000000000054,
+          29.900000000000368,
+          0,
+          108.99999999999659,
+          48.399999999999594,
+          57.89999999999863,
+          35.899999999999025,
+          68.89999999999631,
+          58.399999999996695
+        ],
+        "scenario": "main_closure",
+        "seed": 42,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.8894444444444471
+      },
+      {
+        "active": 4,
+        "completionRate": 0.26666666666666666,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 60.64999999999916,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 72.56666666666477,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 58.899999999996666,
+            "coverage": 0.16666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 81.73333333333156,
+            "coverage": 0.42857142857142855,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 111.7204,
+        "incidentSignature": "8d8d51fd175ad51a",
+        "meanResponse": 71.45555555555377,
+        "medianResponse": 65.39999999999863,
+        "networkRevision": 17,
+        "p95Response": 129.89999999999412,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 8,
+        "responseSamples": 9,
+        "responseTimes": [
+          48.90000000000044,
+          66.40000000000012,
+          34.90000000000044,
+          34.40000000000049,
+          86.89999999999783,
+          65.39999999999863,
+          117.39999999999526,
+          129.89999999999412,
+          58.899999999996666
+        ],
+        "scenario": "main_closure",
+        "seed": 202,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.9116666666666688
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 50.89999999999722,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 17.2666666666658,
+            "coverage": 0.6,
+            "district": 2,
+            "total": 5
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 54.39999999999901,
+            "coverage": 0.25,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 119.9325,
+        "incidentSignature": "54f7dfce95592a25",
+        "meanResponse": 38.688888888887696,
+        "medianResponse": 45.90000000000049,
+        "networkRevision": 17,
+        "p95Response": 66.39999999999624,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          45.90000000000049,
+          31.40000000000039,
+          50.900000000000304,
+          0,
+          54.89999999999709,
+          66.39999999999624,
+          46.89999999999735,
+          45.899999999997405
+        ],
+        "scenario": "main_closure",
+        "seed": 404,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.689537037037043
+      },
+      {
+        "active": 4,
+        "completionRate": 0.3333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 29.900000000000368,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 41.17499999999873,
+            "coverage": 0.4,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 3
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 68.17499999999811,
+            "coverage": 0.4,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 119.416,
+        "incidentSignature": "e257a39faf2b82dc",
+        "meanResponse": 48.11999999999877,
+        "medianResponse": 53.14999999999911,
+        "networkRevision": 17,
+        "p95Response": 108.99999999999659,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 10,
+        "responseSamples": 10,
+        "responseTimes": [
+          13.899999999999963,
+          58.90000000000054,
+          29.900000000000368,
+          0,
+          108.99999999999659,
+          48.399999999999594,
+          57.89999999999863,
+          35.899999999999025,
+          68.89999999999631,
+          58.399999999996695
+        ],
+        "scenario": "main_closure",
+        "seed": 42,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.8894444444444471
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 3,
+            "averageResponse": 83.39999999999742,
+            "coverage": 0.42857142857142855,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 64.73333333333188,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 63.89999999999638,
+            "coverage": 0.16666666666666666,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 81.73333333333169,
+            "coverage": 0.42857142857142855,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 107.9973,
+        "incidentSignature": "8d8d51fd175ad51a",
+        "meanResponse": 75.34999999999795,
+        "medianResponse": 65.14999999999824,
+        "networkRevision": 17,
+        "p95Response": 126.39999999999475,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 10,
+        "responseTimes": [
+          53.90000000000051,
+          66.40000000000012,
+          43.90000000000057,
+          36.900000000000524,
+          86.89999999999783,
+          23.90000000000034,
+          126.39999999999475,
+          124.8999999999944,
+          126.3999999999939,
+          63.89999999999638
+        ],
+        "scenario": "main_closure",
+        "seed": 202,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.9116666666666688
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 79.89999999999557,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 13.766666666665998,
+            "coverage": 0.6,
+            "district": 2,
+            "total": 5
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 52.899999999999125,
+            "coverage": 0.25,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 102.7781,
+        "incidentSignature": "54f7dfce95592a25",
+        "meanResponse": 43.466666666665205,
+        "medianResponse": 39.90000000000057,
+        "networkRevision": 17,
+        "p95Response": 102.89999999999438,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          52.40000000000058,
+          31.40000000000039,
+          39.90000000000057,
+          0,
+          102.89999999999438,
+          66.39999999999624,
+          56.89999999999678,
+          35.399999999998
+        ],
+        "scenario": "main_closure",
+        "seed": 404,
+        "total": 30,
+        "unreachable": 0,
+        "unserved": 18,
+        "utilization": 0.6895370370370418
+      }
+    ],
+    "summary": [
+      {
+        "completionRate": 0.3,
+        "meanResponse": 52.589285714284316,
+        "medianResponse": 49.900000000000375,
+        "p95Response": 117.39999999999526,
+        "policy": "nearest_cost",
+        "resolved": 27,
+        "responseSamples": 28,
+        "total": 90,
+        "unreachable": 0,
+        "unserved": 52,
+        "utilization": 0.8302160493826923
+      },
+      {
+        "completionRate": 0.3111111111111111,
+        "meanResponse": 56.06551724137773,
+        "medianResponse": 53.90000000000051,
+        "p95Response": 126.3999999999939,
+        "policy": "first_available",
+        "resolved": 28,
+        "responseSamples": 29,
+        "total": 90,
+        "unreachable": 0,
+        "unserved": 52,
+        "utilization": 0.8302160493826918
+      }
+    ]
+  },
+  {
+    "configuration": {
+      "duration": 180,
+      "dynamicTraffic": true,
+      "interval": 3,
+      "scenario": "high_demand",
+      "seeds": [
+        42,
+        202,
+        404
+      ],
+      "startDelay": 1
+    },
+    "created": "2026-10-22 21:41:03",
+    "definitions": {
+      "completionRate": "resolved divided by all generated incidents; null with no incidents",
+      "districtCoverage": "arrivals divided by incidents in district; null without incidents",
+      "executionMs": "measured initialization plus fixed-step execution elapsed time; not reproducible outcome data",
+      "response": "arrival minus creation, among arrivals; median midpoint, P95 nearest rank",
+      "unreachable": "pending incidents whose current reason is unreachable",
+      "unserved": "pending incidents at horizon; active assignments reported separately",
+      "utilization": "busy comparison/travel/service/return/blocked seconds divided by fleet simulated seconds"
+    },
+    "engine": "nexus-3.0.0",
+    "experimentId": 20,
+    "failureCases": [
+      {
+        "policy": "nearest_cost",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 45
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 47
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 47
+      },
+      {
+        "policy": "first_available",
+        "seed": 42,
+        "unreachable": 0,
+        "unserved": 45
+      },
+      {
+        "policy": "first_available",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 47
+      },
+      {
+        "policy": "first_available",
+        "seed": 404,
+        "unreachable": 0,
+        "unserved": 46
+      }
+    ],
+    "kind": "benchmark",
+    "networkVersion": "grid-v2",
+    "outcome": "completed",
+    "policyVersion": 1,
+    "rows": [
+      {
+        "active": 4,
+        "completionRate": 0.18333333333333332,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 3,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 26.40000000000021,
+            "coverage": 0.0625,
+            "district": 0,
+            "total": 16
+          },
+          {
+            "arrivals": 5,
+            "averageResponse": 41.73999999999872,
+            "coverage": 0.35714285714285715,
+            "district": 1,
+            "total": 14
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.07142857142857142,
+            "district": 2,
+            "total": 14
+          },
+          {
+            "arrivals": 5,
+            "averageResponse": 84.41999999999787,
+            "coverage": 0.3125,
+            "district": 3,
+            "total": 16
+          }
+        ],
+        "duration": 180,
+        "executionMs": 110.0534,
+        "incidentSignature": "e605a4667f56ac58",
+        "meanResponse": 55.92499999999859,
+        "medianResponse": 51.149999999999224,
+        "networkRevision": 12,
+        "p95Response": 165.99999999999415,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 11,
+        "responseSamples": 12,
+        "responseTimes": [
+          13.899999999999963,
+          58.900000000000624,
+          26.40000000000021,
+          0,
+          165.99999999999415,
+          48.40000000000066,
+          17.00000000000024,
+          61.399999999999494,
+          44.90000000000022,
+          53.89999999999779,
+          89.39999999999493,
+          90.89999999999485
+        ],
+        "scenario": "high_demand",
+        "seed": 42,
+        "total": 60,
+        "unreachable": 0,
+        "unserved": 45,
+        "utilization": 0.9422222222222236
+      },
+      {
+        "active": 5,
+        "completionRate": 0.13333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 3,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 4,
+            "averageResponse": 92.27499999999691,
+            "coverage": 0.26666666666666666,
+            "district": 0,
+            "total": 15
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 76.14999999999822,
+            "coverage": 0.21052631578947367,
+            "district": 1,
+            "total": 19
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 91.89999999999671,
+            "coverage": 0.08333333333333333,
+            "district": 2,
+            "total": 12
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 89.39999999999834,
+            "coverage": 0.21428571428571427,
+            "district": 3,
+            "total": 14
+          }
+        ],
+        "duration": 180,
+        "executionMs": 118.945,
+        "incidentSignature": "b40d1eb194af1f62",
+        "meanResponse": 86.14999999999766,
+        "medianResponse": 72.89999999999915,
+        "networkRevision": 12,
+        "p95Response": 154.39999999999424,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 8,
+        "responseSamples": 12,
+        "responseTimes": [
+          48.90000000000044,
+          64.90000000000036,
+          30.900000000000276,
+          20.90000000000019,
+          66.89999999999976,
+          68.8999999999995,
+          76.89999999999883,
+          154.39999999999424,
+          154.399999999994,
+          91.89999999999671,
+          127.89999999999424,
+          126.89999999999365
+        ],
+        "scenario": "high_demand",
+        "seed": 202,
+        "total": 60,
+        "unreachable": 0,
+        "unserved": 47,
+        "utilization": 0.9533333333333345
+      },
+      {
+        "active": 2,
+        "completionRate": 0.18333333333333332,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 3,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 69.89999999999795,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 14
+          },
+          {
+            "arrivals": 2,
+            "averageResponse": 45.14999999999837,
+            "coverage": 0.13333333333333333,
+            "district": 1,
+            "total": 15
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 30.433333333332072,
+            "coverage": 0.3,
+            "district": 2,
+            "total": 10
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 61.5249999999986,
+            "coverage": 0.19047619047619047,
+            "district": 3,
+            "total": 21
+          }
+        ],
+        "duration": 180,
+        "executionMs": 105.9913,
+        "incidentSignature": "890facaff6de0054",
+        "meanResponse": 51.59090909090757,
+        "medianResponse": 58.899999999999,
+        "networkRevision": 12,
+        "p95Response": 89.39999999999705,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 11,
+        "responseSamples": 11,
+        "responseTimes": [
+          5.8999999999999915,
+          40.90000000000037,
+          28.40000000000024,
+          51.400000000000624,
+          0,
+          58.899999999999,
+          89.39999999999705,
+          80.8999999999969,
+          85.39999999999623,
+          61.899999999996496,
+          64.39999999999635
+        ],
+        "scenario": "high_demand",
+        "seed": 404,
+        "total": 60,
+        "unreachable": 0,
+        "unserved": 47,
+        "utilization": 0.8589814814814849
+      },
+      {
+        "active": 4,
+        "completionRate": 0.18333333333333332,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 3,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 26.40000000000021,
+            "coverage": 0.0625,
+            "district": 0,
+            "total": 16
+          },
+          {
+            "arrivals": 5,
+            "averageResponse": 41.73999999999872,
+            "coverage": 0.35714285714285715,
+            "district": 1,
+            "total": 14
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.07142857142857142,
+            "district": 2,
+            "total": 14
+          },
+          {
+            "arrivals": 5,
+            "averageResponse": 84.41999999999787,
+            "coverage": 0.3125,
+            "district": 3,
+            "total": 16
+          }
+        ],
+        "duration": 180,
+        "executionMs": 108.6066,
+        "incidentSignature": "e605a4667f56ac58",
+        "meanResponse": 55.92499999999859,
+        "medianResponse": 51.149999999999224,
+        "networkRevision": 12,
+        "p95Response": 165.99999999999415,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 11,
+        "responseSamples": 12,
+        "responseTimes": [
+          13.899999999999963,
+          58.900000000000624,
+          26.40000000000021,
+          0,
+          165.99999999999415,
+          48.40000000000066,
+          17.00000000000024,
+          61.399999999999494,
+          44.90000000000022,
+          53.89999999999779,
+          89.39999999999493,
+          90.89999999999485
+        ],
+        "scenario": "high_demand",
+        "seed": 42,
+        "total": 60,
+        "unreachable": 0,
+        "unserved": 45,
+        "utilization": 0.9422222222222236
+      },
+      {
+        "active": 5,
+        "completionRate": 0.13333333333333333,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 3,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 4,
+            "averageResponse": 97.27499999999702,
+            "coverage": 0.26666666666666666,
+            "district": 0,
+            "total": 15
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 69.77499999999816,
+            "coverage": 0.21052631578947367,
+            "district": 1,
+            "total": 19
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 94.89999999999654,
+            "coverage": 0.08333333333333333,
+            "district": 2,
+            "total": 12
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 88.89999999999846,
+            "coverage": 0.21428571428571427,
+            "district": 3,
+            "total": 14
+          }
+        ],
+        "duration": 180,
+        "executionMs": 130.5511,
+        "incidentSignature": "b40d1eb194af1f62",
+        "meanResponse": 85.81666666666437,
+        "medianResponse": 80.6499999999988,
+        "networkRevision": 12,
+        "p95Response": 151.89999999999415,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 8,
+        "responseSamples": 12,
+        "responseTimes": [
+          52.900000000000496,
+          64.90000000000036,
+          36.90000000000036,
+          43.40000000000051,
+          66.89999999999976,
+          18.90000000000027,
+          94.39999999999783,
+          148.89999999999452,
+          151.89999999999415,
+          94.89999999999654,
+          128.89999999999418,
+          126.89999999999365
+        ],
+        "scenario": "high_demand",
+        "seed": 202,
+        "total": 60,
+        "unreachable": 0,
+        "unserved": 47,
+        "utilization": 0.9533333333333345
+      },
+      {
+        "active": 3,
+        "completionRate": 0.18333333333333332,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 3,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 84.14999999999714,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 14
+          },
+          {
+            "arrivals": 2,
+            "averageResponse": 45.14999999999837,
+            "coverage": 0.13333333333333333,
+            "district": 1,
+            "total": 15
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 28.266666666665525,
+            "coverage": 0.3,
+            "district": 2,
+            "total": 10
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 60.27499999999871,
+            "coverage": 0.19047619047619047,
+            "district": 3,
+            "total": 21
+          }
+        ],
+        "duration": 180,
+        "executionMs": 113.7474,
+        "incidentSignature": "890facaff6de0054",
+        "meanResponse": 53.13636363636204,
+        "medianResponse": 56.899999999996766,
+        "networkRevision": 12,
+        "p95Response": 89.8999999999964,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 11,
+        "responseSamples": 11,
+        "responseTimes": [
+          5.8999999999999915,
+          49.900000000000496,
+          28.40000000000024,
+          44.90000000000053,
+          0,
+          78.39999999999789,
+          89.39999999999705,
+          89.8999999999964,
+          78.89999999999658,
+          61.899999999996496,
+          56.899999999996766
+        ],
+        "scenario": "high_demand",
+        "seed": 404,
+        "total": 60,
+        "unreachable": 0,
+        "unserved": 46,
+        "utilization": 0.8589814814814849
+      }
+    ],
+    "summary": [
+      {
+        "completionRate": 0.16666666666666666,
+        "meanResponse": 64.92571428571252,
+        "medianResponse": 61.399999999999494,
+        "p95Response": 154.39999999999424,
+        "policy": "nearest_cost",
+        "resolved": 30,
+        "responseSamples": 35,
+        "total": 180,
+        "unreachable": 0,
+        "unserved": 139,
+        "utilization": 0.9181790123456507
+      },
+      {
+        "completionRate": 0.16666666666666666,
+        "meanResponse": 65.2971428571411,
+        "medianResponse": 58.900000000000624,
+        "p95Response": 151.89999999999415,
+        "policy": "first_available",
+        "resolved": 30,
+        "responseSamples": 35,
+        "total": 180,
+        "unreachable": 0,
+        "unserved": 138,
+        "utilization": 0.9181790123456507
+      }
+    ]
+  },
+  {
+    "configuration": {
+      "duration": 180,
+      "dynamicTraffic": true,
+      "interval": 6,
+      "scenario": "isolated",
+      "seeds": [
+        42,
+        202,
+        404
+      ],
+      "startDelay": 1
+    },
+    "created": "2026-10-22 21:41:04",
+    "definitions": {
+      "completionRate": "resolved divided by all generated incidents; null with no incidents",
+      "districtCoverage": "arrivals divided by incidents in district; null without incidents",
+      "executionMs": "measured initialization plus fixed-step execution elapsed time; not reproducible outcome data",
+      "response": "arrival minus creation, among arrivals; median midpoint, P95 nearest rank",
+      "unreachable": "pending incidents whose current reason is unreachable",
+      "unserved": "pending incidents at horizon; active assignments reported separately",
+      "utilization": "busy comparison/travel/service/return/blocked seconds divided by fleet simulated seconds"
+    },
+    "engine": "nexus-3.0.0",
+    "experimentId": 21,
+    "failureCases": [
+      {
+        "policy": "nearest_cost",
+        "seed": 42,
+        "unreachable": 9,
+        "unserved": 22
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "nearest_cost",
+        "seed": 404,
+        "unreachable": 5,
+        "unserved": 20
+      },
+      {
+        "policy": "first_available",
+        "seed": 42,
+        "unreachable": 9,
+        "unserved": 22
+      },
+      {
+        "policy": "first_available",
+        "seed": 202,
+        "unreachable": 0,
+        "unserved": 16
+      },
+      {
+        "policy": "first_available",
+        "seed": 404,
+        "unreachable": 5,
+        "unserved": 19
+      }
+    ],
+    "kind": "benchmark",
+    "networkVersion": "grid-v2",
+    "outcome": "completed",
+    "policyVersion": 1,
+    "rows": [
+      {
+        "active": 2,
+        "completionRate": 0.22580645161290322,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 28.400000000000347,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 2,
+            "averageResponse": 53.399999999998144,
+            "coverage": 0.2,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.25,
+            "district": 2,
+            "total": 4
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 60.06666666666498,
+            "coverage": 0.3,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 155.491,
+        "incidentSignature": "3c9afd794451d5ae",
+        "meanResponse": 47.04285714285594,
+        "medianResponse": 48.399999999999594,
+        "networkRevision": 22,
+        "p95Response": 78.89999999999941,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 7,
+        "responseSamples": 7,
+        "responseTimes": [
+          13.899999999999963,
+          78.89999999999941,
+          28.400000000000347,
+          48.399999999999594,
+          35.899999999999025,
+          65.3999999999965,
+          58.399999999996695
+        ],
+        "scenario": "isolated",
+        "seed": 42,
+        "total": 31,
+        "unreachable": 9,
+        "unserved": 22,
+        "utilization": 0.6114814814814852
+      },
+      {
+        "active": 3,
+        "completionRate": 0.3870967741935484,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 69.64999999999837,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 59.39999999999808,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 17.73333333333233,
+            "coverage": 0.42857142857142855,
+            "district": 2,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 39.64999999999952,
+            "coverage": 0.5714285714285714,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 119.1267,
+        "incidentSignature": "555b8810126cb9ca",
+        "meanResponse": 44.108333333332176,
+        "medianResponse": 32.39999999999938,
+        "networkRevision": 22,
+        "p95Response": 112.89999999999637,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 12,
+        "responseSamples": 12,
+        "responseTimes": [
+          48.90000000000044,
+          66.90000000000009,
+          34.90000000000044,
+          26.400000000000375,
+          112.89999999999637,
+          68.39999999999803,
+          27.399999999998442,
+          74.89999999999576,
+          12.899999999999267,
+          29.899999999998315,
+          10.899999999999395,
+          14.899999999999153
+        ],
+        "scenario": "isolated",
+        "seed": 202,
+        "total": 31,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.7584259259259298
+      },
+      {
+        "active": 2,
+        "completionRate": 0.2903225806451613,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "nearest_cost",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 50.89999999999722,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 2,
+            "averageResponse": 2.9499999999999957,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 53.274999999998556,
+            "coverage": 0.3333333333333333,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 141.3733,
+        "incidentSignature": "f6565a18502a26bf",
+        "meanResponse": 39.13333333333211,
+        "medianResponse": 46.89999999999735,
+        "networkRevision": 22,
+        "p95Response": 65.3999999999963,
+        "policy": "nearest_cost",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          45.90000000000049,
+          31.40000000000039,
+          51.90000000000025,
+          0,
+          54.89999999999709,
+          65.3999999999963,
+          46.89999999999735,
+          49.89999999999718
+        ],
+        "scenario": "isolated",
+        "seed": 404,
+        "total": 31,
+        "unreachable": 5,
+        "unserved": 20,
+        "utilization": 0.6181481481481522
+      },
+      {
+        "active": 2,
+        "completionRate": 0.22580645161290322,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 42,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 1,
+            "averageResponse": 28.400000000000347,
+            "coverage": 0.14285714285714285,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 2,
+            "averageResponse": 53.399999999998144,
+            "coverage": 0.2,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 13.899999999999963,
+            "coverage": 0.25,
+            "district": 2,
+            "total": 4
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 60.06666666666498,
+            "coverage": 0.3,
+            "district": 3,
+            "total": 10
+          }
+        ],
+        "duration": 180,
+        "executionMs": 144.1274,
+        "incidentSignature": "3c9afd794451d5ae",
+        "meanResponse": 47.04285714285594,
+        "medianResponse": 48.399999999999594,
+        "networkRevision": 22,
+        "p95Response": 78.89999999999941,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 7,
+        "responseSamples": 7,
+        "responseTimes": [
+          13.899999999999963,
+          78.89999999999941,
+          28.400000000000347,
+          48.399999999999594,
+          35.899999999999025,
+          65.3999999999965,
+          58.399999999996695
+        ],
+        "scenario": "isolated",
+        "seed": 42,
+        "total": 31,
+        "unreachable": 9,
+        "unserved": 22,
+        "utilization": 0.6114814814814852
+      },
+      {
+        "active": 4,
+        "completionRate": 0.3548387096774194,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 202,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 74.89999999999844,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 69.56666666666416,
+            "coverage": 0.3,
+            "district": 1,
+            "total": 10
+          },
+          {
+            "arrivals": 3,
+            "averageResponse": 17.73333333333233,
+            "coverage": 0.42857142857142855,
+            "district": 2,
+            "total": 7
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 40.64999999999954,
+            "coverage": 0.5714285714285714,
+            "district": 3,
+            "total": 7
+          }
+        ],
+        "duration": 180,
+        "executionMs": 139.7883,
+        "incidentSignature": "555b8810126cb9ca",
+        "meanResponse": 47.85833333333204,
+        "medianResponse": 35.90000000000048,
+        "networkRevision": 22,
+        "p95Response": 112.89999999999637,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 11,
+        "responseSamples": 12,
+        "responseTimes": [
+          52.900000000000496,
+          66.90000000000009,
+          34.90000000000044,
+          36.900000000000524,
+          112.89999999999637,
+          78.89999999999743,
+          27.399999999998442,
+          94.89999999999462,
+          12.899999999999267,
+          29.899999999998315,
+          10.899999999999395,
+          14.899999999999153
+        ],
+        "scenario": "isolated",
+        "seed": 202,
+        "total": 31,
+        "unreachable": 0,
+        "unserved": 16,
+        "utilization": 0.7584259259259298
+      },
+      {
+        "active": 3,
+        "completionRate": 0.2903225806451613,
+        "configuration": {
+          "automatic": true,
+          "citySize": 10,
+          "dispatchPolicy": "first_available",
+          "districtGeneration": true,
+          "districtPeaks": [
+            {
+              "district": 0,
+              "end": 50,
+              "factor": 1.5,
+              "start": 20
+            },
+            {
+              "district": 1,
+              "end": 80,
+              "factor": 2,
+              "start": 40
+            },
+            {
+              "district": 2,
+              "end": 90,
+              "factor": 2.5,
+              "start": 60
+            },
+            {
+              "district": 3,
+              "end": 40,
+              "factor": 2,
+              "start": 10
+            }
+          ],
+          "districtRules": [
+            {
+              "district": 0,
+              "medicalProbability": 0.85,
+              "weight": 3
+            },
+            {
+              "district": 1,
+              "medicalProbability": 0.65,
+              "weight": 2
+            },
+            {
+              "district": 2,
+              "medicalProbability": 0.25,
+              "weight": 2
+            },
+            {
+              "district": 3,
+              "medicalProbability": 0.6,
+              "weight": 3
+            }
+          ],
+          "dynamicTraffic": true,
+          "interval": 6,
+          "locations": [],
+          "medicalProbability": 0.6,
+          "returnToStation": true,
+          "routePreviewSeconds": 0,
+          "seed": 404,
+          "severityWeights": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "startDelay": 1,
+          "trafficPeriod": 120
+        },
+        "districtCoverage": [
+          {
+            "arrivals": 2,
+            "averageResponse": 55.899999999996936,
+            "coverage": 0.2857142857142857,
+            "district": 0,
+            "total": 7
+          },
+          {
+            "arrivals": 1,
+            "averageResponse": 31.40000000000039,
+            "coverage": 0.16666666666666666,
+            "district": 1,
+            "total": 6
+          },
+          {
+            "arrivals": 2,
+            "averageResponse": 2.9499999999999957,
+            "coverage": 0.3333333333333333,
+            "district": 2,
+            "total": 6
+          },
+          {
+            "arrivals": 4,
+            "averageResponse": 60.52499999999874,
+            "coverage": 0.3333333333333333,
+            "district": 3,
+            "total": 12
+          }
+        ],
+        "duration": 180,
+        "executionMs": 102.069,
+        "incidentSignature": "f6565a18502a26bf",
+        "meanResponse": 43.466666666665475,
+        "medianResponse": 51.900000000000574,
+        "networkRevision": 22,
+        "p95Response": 84.89999999999752,
+        "policy": "first_available",
+        "policyVersion": 1,
+        "resolved": 9,
+        "responseSamples": 9,
+        "responseTimes": [
+          5.8999999999999915,
+          51.900000000000574,
+          31.40000000000039,
+          39.90000000000057,
+          84.89999999999752,
+          0,
+          54.89999999999709,
+          65.3999999999963,
+          56.89999999999678
+        ],
+        "scenario": "isolated",
+        "seed": 404,
+        "total": 31,
+        "unreachable": 5,
+        "unserved": 19,
+        "utilization": 0.6181481481481522
+      }
+    ],
+    "summary": [
+      {
+        "completionRate": 0.3010752688172043,
+        "meanResponse": 43.24285714285595,
+        "medianResponse": 46.39999999999892,
+        "p95Response": 78.89999999999941,
+        "policy": "nearest_cost",
+        "resolved": 28,
+        "responseSamples": 28,
+        "total": 93,
+        "unreachable": 14,
+        "unserved": 58,
+        "utilization": 0.6626851851851672
+      },
+      {
+        "completionRate": 0.2903225806451613,
+        "meanResponse": 46.242857142855904,
+        "medianResponse": 44.15000000000008,
+        "p95Response": 94.89999999999462,
+        "policy": "first_available",
+        "resolved": 27,
+        "responseSamples": 28,
+        "total": 93,
+        "unreachable": 14,
+        "unserved": 57,
+        "utilization": 0.6626851851851672
+      }
+    ]
+  }
+]
