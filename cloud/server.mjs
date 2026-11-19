@@ -2,7 +2,8 @@
 import { createServer, request } from "node:http";
 import { spawn } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
-import { stat, rm } from "node:fs/promises";
+import { stat, rm, readFile } from "node:fs/promises";
+import { WebSocketServer } from "ws";
 import { createReadStream, mkdirSync } from "node:fs";
 import { resolve, extname, sep } from "node:path";
 import { tmpdir } from "node:os";
@@ -252,6 +253,13 @@ const server = createServer(async (req, res) => {
       file = resolve(root, "index.html");
     }
     const info = await stat(file);
+    const html =
+      extname(file) === ".html"
+        ? (await readFile(file, "utf8")).replace(
+            "<head>",
+            '<head><meta name="nexus-cloud" content="websocket">',
+          )
+        : null;
     if (extname(file) === ".html")
       setSessionCookie(
         req,
@@ -260,18 +268,105 @@ const server = createServer(async (req, res) => {
       );
     res.writeHead(200, {
       "Content-Type": mime[extname(file)] || "application/octet-stream",
-      "Content-Length": info.size,
+      "Content-Length": html === null ? info.size : Buffer.byteLength(html),
       "Cache-Control":
         extname(file) === ".html" ? "no-store" : "public, max-age=3600",
       "X-Content-Type-Options": "nosniff",
     });
     if (req.method === "HEAD") res.end();
+    else if (html !== null) res.end(html);
     else
       createReadStream(file)
         .on("error", () => res.destroy())
         .pipe(res);
   } catch {
     fail(res, 400, "invalid_request");
+  }
+});
+// A WebSocket stays on one Vercel container for its lifetime. All commands and
+// polling on that connection reach the same native engine, even while HTTP
+// requests from other visitors scale out to additional containers.
+const sockets = new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 });
+server.on("upgrade", async (req, connection, head) => {
+  try {
+    if (
+      closing ||
+      req.url !== "/cloud/transport" ||
+      (req.headers.origin &&
+        new URL(req.headers.origin).host !== req.headers.host)
+    ) {
+      connection.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n");
+      return;
+    }
+    const session = await getSession(req, { setHeader() {} });
+    session.connections = (session.connections || 0) + 1;
+    const id =
+      sessionId(req) ||
+      [...sessions].find(([, value]) => value === session)?.[0];
+    sockets.handleUpgrade(req, connection, head, (socket) => {
+      let active = 0;
+      socket.on("error", () => {});
+      socket.on("message", async (raw) => {
+        let message;
+        try {
+          message = JSON.parse(raw.toString());
+          if (
+            !Number.isSafeInteger(message.id) ||
+            typeof message.path !== "string" ||
+            !/^\/[a-zA-Z0-9/?=&_.,%:-]+$/.test(message.path) ||
+            !["GET", "POST", "PUT", "DELETE"].includes(message.method) ||
+            active >= 16
+          ) {
+            socket.close(1008, "Invalid request");
+            return;
+          }
+          active++;
+          session.used = Date.now();
+          const response = await fetch(
+            `http://127.0.0.1:${port}/api${message.path}`,
+            {
+              method: message.method,
+              headers: {
+                "Content-Type": "application/json",
+                cookie: `nexus_session=${id}`,
+              },
+              body:
+                message.body === undefined
+                  ? undefined
+                  : JSON.stringify(message.body),
+              signal: AbortSignal.timeout(125000),
+            },
+          );
+          const body = response.status === 204 ? null : await response.json();
+          if (socket.readyState === 1)
+            socket.send(
+              JSON.stringify({ id: message.id, status: response.status, body }),
+            );
+        } catch {
+          if (socket.readyState === 1)
+            socket.send(
+              JSON.stringify({
+                id: message?.id,
+                status: 503,
+                body: { error: { code: "cloud_engine_unavailable" } },
+              }),
+            );
+        } finally {
+          active = Math.max(0, active - 1);
+        }
+      });
+      socket.once("close", () => {
+        session.connections--;
+        if (session.connections === 0 && sessions.get(id) === session) {
+          sessions.delete(id);
+          void stopSession(session);
+        }
+      });
+    });
+  } catch (error) {
+    connection.end(
+      `HTTP/1.1 ${error.status || 503} Unavailable\r\nConnection: close\r\n\r\n`,
+    );
   }
 });
 const reaper = setInterval(() => {
@@ -289,6 +384,7 @@ async function stop() {
   if (closing) return;
   closing = true;
   clearInterval(reaper);
+  for (const socket of sockets.clients) socket.terminate();
   server.close();
   await Promise.allSettled([...sessions.values()].map(stopSession));
   ai?.kill("SIGTERM");

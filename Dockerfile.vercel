@@ -14,6 +14,7 @@ COPY --from=build /tmp/nexus-build/nexus_server runtime/nexus_server
 COPY --from=build /app/frontend/dist frontend/dist
 COPY ai/ ai/
 COPY cloud/ cloud/
+RUN npm --prefix cloud ci --omit=dev --no-audit --no-fund
 ENV NODE_ENV=production
 EXPOSE 80
 CMD ["node", "cloud/server.mjs"]

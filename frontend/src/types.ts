@@ -1,4 +1,5 @@
 import { messages, type Key, type Translate } from './translations'
+import { cloudRequest } from './cloudTransport'
 export type Node = { id: number; x: number; z: number; district: number }
 export type Road = {
   id: number
@@ -193,18 +194,27 @@ export class ApiError extends Error {
 }
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   try {
-    const res = await fetch('/api' + path, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(
-        path.startsWith('/ai/')
-          ? 40000
-          : path.startsWith('/benchmarks') || path.startsWith('/coverage')
-            ? 120000
-            : 8000,
-      ),
-    })
+    const timeout = path.startsWith('/ai/')
+      ? 40000
+      : path.startsWith('/benchmarks') || path.startsWith('/coverage')
+        ? 120000
+        : 8000
+    const cloud =
+      typeof document !== 'undefined' && document.querySelector('meta[name="nexus-cloud"]')
+    const res = cloud
+      ? await cloudRequest(path, method, body, timeout)
+      : await fetch('/api' + path, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: body === undefined ? undefined : JSON.stringify(body),
+          signal: AbortSignal.timeout(
+            path.startsWith('/ai/')
+              ? 40000
+              : path.startsWith('/benchmarks') || path.startsWith('/coverage')
+                ? 120000
+                : 8000,
+          ),
+        })
     const value = await res.json()
     if (!res.ok)
       throw new ApiError(value.error?.code || 'internal_error', value.error?.message || '')

@@ -23,14 +23,27 @@ other.on("pageerror", (e) => errors.push(e.message));
 const api = (p, path, method = "GET", body) =>
   p.evaluate(
     async ({ path, method, body }) => {
-      const r = await fetch("/api" + path, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: body === undefined ? undefined : JSON.stringify(body),
+      const socket = window.__nexusTestSocket;
+      if (!socket || socket.readyState !== WebSocket.OPEN)
+        throw Error("UI transport is not connected");
+      const id = (window.__nexusTestSequence =
+        (window.__nexusTestSequence || 1000000000) + 1);
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          socket.removeEventListener("message", receive);
+          reject(Error("UI request deadline"));
+        }, 125000);
+        function receive(event) {
+          const reply = JSON.parse(event.data);
+          if (reply.id !== id) return;
+          clearTimeout(timer);
+          socket.removeEventListener("message", receive);
+          if (reply.status >= 400) reject(Error(JSON.stringify(reply.body)));
+          else resolve(reply.body);
+        }
+        socket.addEventListener("message", receive);
+        socket.send(JSON.stringify({ id, path, method, body }));
       });
-      const value = await r.json();
-      if (!r.ok) throw Error(JSON.stringify(value));
-      return value;
     },
     { path, method, body },
   );
@@ -45,6 +58,17 @@ const wait = async (fn) => {
 const nav = (name) =>
   page.locator("nav").getByRole("button", { name, exact: true }).click();
 try {
+  for (const context of [a, b])
+    await context.addInitScript(() => {
+      const NativeSocket = window.WebSocket;
+      window.WebSocket = class extends NativeSocket {
+        constructor(...args) {
+          super(...args);
+          if (String(args[0]).endsWith("/cloud/transport"))
+            window.__nexusTestSocket = this;
+        }
+      };
+    });
   await page.goto(url);
   await page.locator(".city-root").waitFor({ timeout: 60000 });
   await other.goto(url);
@@ -133,6 +157,16 @@ try {
     ),
   );
   await nav("Live simulation");
+  const previousSession = (await api(page, "/simulation/state")).cloud.session;
+  await page.evaluate(() => window.__nexusTestSocket.close());
+  await wait(async () => {
+    try {
+      const fresh = await api(page, "/simulation/state");
+      return fresh.cloud.session !== previousSession && fresh.time === 0;
+    } catch {
+      return false;
+    }
+  });
   await mkdir(resolve(root, "docs"), { recursive: true });
   await page.screenshot({
     path: resolve(root, "docs/cloud-live.png"),
@@ -164,6 +198,8 @@ try {
     offlineAnalysis: true,
     arabicMobile: true,
     browserErrors: 0,
+    pinnedWebSocket: true,
+    reconnectRecovery: true,
   };
   await writeFile(
     resolve(root, "docs/cloud-verification.json"),
@@ -171,8 +207,5 @@ try {
   );
   console.log(JSON.stringify(result));
 } finally {
-  await Promise.allSettled(
-    [a, b].map((context) => context.request.delete(url + "/api/cloud/session")),
-  );
   await browser.close();
 }

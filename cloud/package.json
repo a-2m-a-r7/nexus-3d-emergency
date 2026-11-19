@@ -1,0 +1,7 @@
+{
+  "name": "nexus-cloud-adapter",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "ws": "8.23.0" }
+}

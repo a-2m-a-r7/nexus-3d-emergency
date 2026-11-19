@@ -18,3 +18,4 @@ runtime/
 **/*.db*
 
 .vercel
+**/node_modules/
