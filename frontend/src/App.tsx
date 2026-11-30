@@ -240,6 +240,7 @@ export default function App() {
             { key: 'legend.incident', color: 'amber' },
             { key: 'legend.congested', color: 'traffic' },
             { key: 'legend.closed', color: 'closed' },
+            { key: 'legend.ghostRoute', color: 'ghost-route' },
             { key: 'legend.route', color: 'cyan' },
             { key: 'origin', color: 'route-origin' },
             { key: 'destination', color: 'route-destination' },

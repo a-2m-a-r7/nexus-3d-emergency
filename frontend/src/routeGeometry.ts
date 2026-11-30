@@ -36,13 +36,17 @@ export function routeOptions(
 ): RouteOption[] {
   return alternatives
     .filter((r) => r.reachable && r.cost !== null && validatePath(city, r.nodes, r.roads))
-    .map((r) => ({
-      points: r.nodes.map((n) => [city.nodes[n].x, 0.37, city.nodes[n].z] as Point),
-      nodes: r.nodes,
-      roads: r.roads,
-      cost: r.cost!,
-      selected: r.roads.join(',') === selectedRoads.join(','),
-    }))
+    .map((r) => {
+      const selected = r.roads.join(',') === selectedRoads.join(',')
+      const y = selected ? 0.44 : 0.37
+      return {
+        points: r.nodes.map((n) => [city.nodes[n].x, y, city.nodes[n].z] as Point),
+        nodes: r.nodes,
+        roads: r.roads,
+        cost: r.cost!,
+        selected,
+      }
+    })
     .sort((a, b) => Number(a.selected) - Number(b.selected) || b.cost - a.cost)
 }
 export function validatePath(
@@ -80,6 +84,9 @@ export function displayRoute(
         ? state.vehicles.find((v) => v.incident === selection.id)
         : !state.lastRoute || !preferManual
           ? (state.vehicles.find(
+              (v) => (v.incident >= 0 || v.returning) && v.status === 'dispatched',
+            ) ??
+            state.vehicles.find(
               (v) =>
                 (v.incident >= 0 || v.returning) &&
                 ['dispatched', 'en_route', 'returning'].includes(v.status),

@@ -290,6 +290,7 @@ function AnimatedRoute({
   emphasized?: boolean
 }) {
   const line = useRef<Line2>(null),
+    haloLine = useRef<Line2>(null),
     oldLine = useRef<Line2>(null),
     elapsed = useRef(0),
     last = useRef<DisplayRoute | null>(null),
@@ -304,13 +305,19 @@ function AnimatedRoute({
     elapsed.current += dt
     if (!model || model.points.length < 2) return
     const f = model.drawComplete ? 1 : Math.min(1, Math.max(0, (elapsed.current - 0.15) / 1.25))
+    const visible = clipPolyline(model.points, f)
+    const flat = visible.flat()
     if (line.current) {
-      line.current.geometry.setPositions(clipPolyline(model.points, f).flat())
-      line.current.material.opacity = f > 0 ? (emphasized ? 1 : 0.65) : 0
+      line.current.geometry.setPositions(flat)
+      line.current.material.opacity = f > 0 ? (emphasized ? 1 : 0.72) : 0
+    }
+    if (haloLine.current) {
+      haloLine.current.geometry.setPositions(flat)
+      haloLine.current.material.opacity = f > 0 ? (emphasized ? 0.28 : 0.14) : 0
     }
     if (progress.current) {
       progress.current.dataset.progress = f.toFixed(3)
-      progress.current.dataset.visiblePoints = String(clipPolyline(model.points, f).length)
+      progress.current.dataset.visiblePoints = String(visible.length)
     }
     if (oldLine.current) {
       const prior = old.current
@@ -323,6 +330,7 @@ function AnimatedRoute({
     }
   })
   if (!model || model.points.length < 2) return null
+  const activeColor = model.warning ? '#e8b86f' : emphasized ? '#4cf3ff' : '#92bbc4'
   return (
     <group>
       <Line
@@ -339,10 +347,24 @@ function AnimatedRoute({
         frustumCulled={false}
       />
       <Line
+        ref={haloLine}
+        points={model.points}
+        color={activeColor}
+        lineWidth={emphasized ? 11.5 : 6.5}
+        transparent
+        opacity={0}
+        depthTest={false}
+        depthWrite={false}
+        fog={false}
+        toneMapped={false}
+        frustumCulled={false}
+        renderOrder={9}
+      />
+      <Line
         ref={line}
         points={model.points}
-        color={model.warning ? '#e8b86f' : emphasized ? cyan : '#92bbc4'}
-        lineWidth={emphasized ? 5 : 3}
+        color={activeColor}
+        lineWidth={emphasized ? 5.5 : 3.2}
         transparent
         depthTest={false}
         depthWrite={false}
@@ -354,35 +376,79 @@ function AnimatedRoute({
     </group>
   )
 }
-function PlanningLine({ option, fraction }: { option: RouteOption; fraction: number }) {
+function PlanningLine({
+  option,
+  fraction,
+  comparisonDone,
+}: {
+  option: RouteOption
+  fraction: number
+  comparisonDone: boolean
+}) {
   const line = useRef<Line2>(null),
+    halo = useRef<Line2>(null),
     shown = useRef(0)
+  // Candidate routes scan as animated dashed ghost lines; once verified, the shortest route locks in solid with a glow halo.
+  const isWinner = option.selected && (comparisonDone || fraction >= 0.99)
   useFrame((_, dt) => {
-    if (!line.current) return
     shown.current += (fraction - shown.current) * Math.min(1, dt * 14)
-    line.current.geometry.setPositions(clipPolyline(option.points, shown.current).flat())
+    const flat = clipPolyline(option.points, shown.current).flat()
+    if (line.current) {
+      line.current.geometry.setPositions(flat)
+      if (!isWinner) {
+        line.current.computeLineDistances()
+        line.current.material.dashOffset -= dt * 3.2
+      }
+    }
+    if (halo.current) halo.current.geometry.setPositions(flat)
   })
   if (fraction <= 0 || option.points.length < 2) return null
+  const scanning = fraction < 1
+  const ghostColor = option.selected ? '#5eead4' : scanning ? '#ffd166' : '#a3cee3'
+  const ghostOpacity = option.selected ? 0.95 : scanning ? 0.95 : comparisonDone ? 0.65 : 0.78
   return (
-    <Line
-      ref={line}
-      points={option.points}
-      color={option.selected ? cyan : fraction < 1 ? '#e8b86f' : '#92a6bc'}
-      lineWidth={option.selected ? 5 : 2.5}
-      transparent
-      opacity={option.selected ? 1 : fraction < 1 ? 0.85 : 0.4}
-      depthTest={false}
-      depthWrite={false}
-      fog={false}
-      toneMapped={false}
-      frustumCulled={false}
-      renderOrder={option.selected ? 12 : 11}
-    />
+    <group>
+      {isWinner && (
+        <Line
+          ref={halo}
+          points={option.points}
+          color="#38f2ff"
+          lineWidth={12.5}
+          transparent
+          opacity={0.32}
+          depthTest={false}
+          depthWrite={false}
+          fog={false}
+          toneMapped={false}
+          frustumCulled={false}
+          renderOrder={12}
+        />
+      )}
+      <Line
+        ref={line}
+        points={option.points}
+        color={isWinner ? '#4cf3ff' : ghostColor}
+        lineWidth={isWinner ? 6.5 : scanning ? 3.8 : 2.8}
+        dashed={!isWinner}
+        dashScale={1}
+        dashSize={0.95}
+        gapSize={0.55}
+        transparent
+        opacity={isWinner ? 1 : ghostOpacity}
+        depthTest={false}
+        depthWrite={false}
+        fog={false}
+        toneMapped={false}
+        frustumCulled={false}
+        renderOrder={isWinner ? 13 : 11}
+      />
+    </group>
   )
 }
 function PlanningRoutes({ model }: { model: DisplayRoute }) {
   const options = model.alternatives ?? [],
-    f = comparisonFraction(model)
+    f = comparisonFraction(model),
+    comparisonDone = f >= 1
   return (
     <group>
       {options.map((option, i) => (
@@ -390,6 +456,7 @@ function PlanningRoutes({ model }: { model: DisplayRoute }) {
           key={option.roads.join(',')}
           option={option}
           fraction={Math.max(0, Math.min(1, f * options.length - i))}
+          comparisonDone={comparisonDone}
         />
       ))}
     </group>
@@ -702,7 +769,7 @@ export default function City({
       </Boundary>
       {model?.planning && (
         <div
-          className="route-search"
+          className={`route-search ${comparisonFraction(model) >= 1 ? 'locked' : ''}`}
           dir={language === 'ar' ? 'rtl' : 'ltr'}
           data-testid="route-search"
           data-progress={comparisonFraction(model).toFixed(3)}
@@ -719,9 +786,10 @@ export default function City({
           {model.alternatives?.map((option, i) => (
             <div
               key={option.roads.join(',')}
-              className={`search-option ${comparisonFraction(model) * (model.alternatives?.length ?? 0) > i ? 'shown' : ''} ${option.selected ? 'best' : ''}`}
+              className={`search-option ${comparisonFraction(model) * (model.alternatives?.length ?? 0) > i ? 'shown' : ''} ${option.selected ? 'best' : 'ghost'}`}
             >
               <span>
+                <i className={`option-swatch ${option.selected ? 'solid' : 'dashed'}`} />
                 {t(option.selected ? 'route.shortest' : 'route.option', { number: i + 1 })}
               </span>
               <b>

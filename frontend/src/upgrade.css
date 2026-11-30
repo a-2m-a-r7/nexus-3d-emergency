@@ -3,7 +3,7 @@
   z-index: 16777272;
   inset-block-start: 58px;
   inset-inline-start: 16px;
-  width: min(240px, 44%);
+  width: min(252px, 46%);
   padding: 14px;
   border: 1px solid #3f6579;
   border-radius: 10px;
@@ -12,6 +12,29 @@
   pointer-events: none;
   color: #c1d9e6;
   font-size: 11px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.route-search.locked {
+  border-color: #4cdef0;
+  box-shadow: 0 8px 30px #0006, 0 0 18px #4cdef02e;
+}
+.search-option > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.option-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  flex-shrink: 0;
+}
+.option-swatch.dashed {
+  border-top: 2px dashed #ffd166;
+}
+.option-swatch.solid {
+  border-top: 3px solid #4cf3ff;
+  box-shadow: 0 0 6px #4cf3ffaa;
 }
 .route-search strong {
   color: #4cdef0;
@@ -237,6 +260,7 @@
   height: 100%;
   width: 100%;
   position: relative;
+  overflow: hidden;
   direction: ltr;
 }
 .city-canvas {
@@ -301,6 +325,12 @@
 }
 .legend .closed {
   background: #e07580;
+}
+.legend .ghost-route {
+  width: 16px;
+  height: 2px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, #ffd166 0 4px, transparent 4px 7px);
 }
 .map-help {
   max-width: 170px;

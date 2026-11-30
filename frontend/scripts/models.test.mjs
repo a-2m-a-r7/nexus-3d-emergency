@@ -28,3 +28,13 @@ test('return trips draw without an incident and blocked returns have no false va
 test('station availability follows confirmed network revision rather than stale layout reuse',()=>{const a=fixture(),b=fixture();a.city.stations=[{id:0,available:true}];b.city.stations=[{id:0,available:false}];b.city.networkRevision=1;b.revision=2;assert.equal(mergeState(a,b).city.stations[0].available,false);assert.equal(b.city.nodes,a.city.nodes)})
 
 test('new cloud container epochs accept fresh counters while same-epoch stale snapshots remain rejected',()=>{const old=fixture(),fresh=fixture();old.runId=100;old.revision=999;old.cloud={session:'old',ephemeral:true};fresh.cloud={session:'new',ephemeral:true};assert.equal(mergeState(old,fresh),fresh);fresh.cloud.session='old';assert.equal(mergeState(old,fresh),old)})
+test('displayRoute prioritizes a departing dispatched unit over an already en_route unit',()=>{
+ const s=fixture();s.lastRoute=null;
+ s.vehicles=[
+  {id:1,incident:1,status:'en_route',route:[0,1,2],roads:[0,1],segment:0,progress:.5,x:4,z:0,reroutePending:false,routeVersion:1,routeCost:8,eta:4},
+  {id:2,incident:2,status:'dispatched',route:[0,1,2],roads:[0,1],segment:0,progress:0,x:0,z:0,reroutePending:false,routeVersion:1,routeCost:8,eta:8,planningRemaining:3,planningDuration:4,alternatives:[{reachable:true,nodes:[0,1,2],roads:[0,1],cost:8}]}
+ ];
+ const route=displayRoute(s,null,false);
+ assert.equal(route.status,'dispatched');
+ assert.equal(route.planning.remaining,3);
+})
