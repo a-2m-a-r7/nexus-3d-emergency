@@ -190,6 +190,64 @@ int main() {
         CHECK(!table.remove(1000));
         CHECK(!table.update(1000, "missing"));
         CHECK(*table.find(99) == "99");
+        const std::vector<std::vector<int>> cases = {
+            {},
+            {42},
+            {1, 2, 3, 4, 5},
+            {9, 7, 5, 3, 1},
+            {4, -1, 4, 0, -5, 2, 2, 9, -1},
+            {5, 5, 5, 5},
+        };
+        for (const char *name : {"merge", "quick", "heap", "insertion", "selection", "bubble"}) {
+            auto algo = parseSortAlgorithm(name);
+            for (const auto &sample : cases) {
+                auto asc = sample;
+                sortWith(algo, asc);
+                auto expectedAsc = sample;
+                std::sort(expectedAsc.begin(), expectedAsc.end());
+                CHECK(asc == expectedAsc);
+                auto desc = sample;
+                sortWith(algo, desc, std::greater<int>{});
+                auto expectedDesc = sample;
+                std::sort(expectedDesc.begin(), expectedDesc.end(), std::greater<int>{});
+                CHECK(desc == expectedDesc);
+            }
+        }
+        rejects([&] { parseSortAlgorithm("radix"); });
+        using Tagged = std::pair<int, int>;
+        const std::vector<Tagged> tagged = {{2, 0}, {1, 1}, {2, 2}, {1, 3}, {2, 4}, {0, 5}};
+        auto keyLess = [](const Tagged &lhs, const Tagged &rhs) { return lhs.first < rhs.first; };
+        for (auto algo : {SortAlgorithm::Merge, SortAlgorithm::Insertion, SortAlgorithm::Bubble}) {
+            auto copy = tagged;
+            sortWith(algo, copy, keyLess);
+            CHECK((copy == std::vector<Tagged>{{0, 5}, {1, 1}, {1, 3}, {2, 0}, {2, 2}, {2, 4}}));
+        }
+        std::vector<int> emptyVec;
+        CHECK(!linearSearch(emptyVec, 5).has_value());
+        CHECK(!binarySearch(emptyVec, 5).has_value());
+        std::vector<int> singleVec{10};
+        CHECK(linearSearch(singleVec, 10) == std::optional<size_t>(0));
+        CHECK(!linearSearch(singleVec, 9).has_value());
+        CHECK(binarySearch(singleVec, 10) == std::optional<size_t>(0));
+        CHECK(!binarySearch(singleVec, 5).has_value());
+        CHECK(!binarySearch(singleVec, 15).has_value());
+        std::vector<int> unsorted{7, 2, 9, 2, 5, 11};
+        CHECK(linearSearch(unsorted, 9) == std::optional<size_t>(2));
+        CHECK(linearSearch(unsorted, 2) == std::optional<size_t>(1));
+        CHECK(!linearSearch(unsorted, 4).has_value());
+        auto sortedCopy = unsorted;
+        quickSort(sortedCopy);
+        for (int target : sortedCopy) {
+            auto idx = binarySearch(sortedCopy, target);
+            CHECK(idx.has_value() && sortedCopy[*idx] == target);
+        }
+        CHECK(!binarySearch(sortedCopy, 1).has_value());
+        CHECK(!binarySearch(sortedCopy, 8).has_value());
+        CHECK(!binarySearch(sortedCopy, 99).has_value());
+        auto descCopy = unsorted;
+        selectionSort(descCopy, std::greater<int>{});
+        CHECK(binarySearch(descCopy, 9, std::greater<int>{}) == std::optional<size_t>(1));
+        CHECK(!binarySearch(descCopy, 8, std::greater<int>{}).has_value());
         auto s = manual();
         double accumulator = 0;
         s.advanceWall(1, accumulator);

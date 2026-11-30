@@ -6,6 +6,7 @@
 #include <limits>
 #include <optional>
 #include <stdexcept>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -28,6 +29,7 @@ template <class T, class Less = std::less<T>> class MinHeap {
     }
 
   public:
+    explicit MinHeap(Less cmp = Less{}) : less(std::move(cmp)) {}
     bool empty() const {
         return a.empty();
     }
@@ -317,5 +319,222 @@ inline std::vector<Route> kShortestRoutes(const Graph &g, int from, int to, size
         candidates.erase(best);
     }
     return accepted;
+}
+
+namespace detail {
+template <class T, class Less>
+void mergeRanges(std::vector<T> &items, std::vector<T> &scratch, size_t left, size_t mid,
+                 size_t right, const Less &less) {
+    size_t i = left, j = mid, k = left;
+    while (i < mid && j < right) {
+        // Prefer the left half on ties to preserve relative order (stability).
+        if (!less(items[j], items[i]))
+            scratch[k++] = std::move(items[i++]);
+        else
+            scratch[k++] = std::move(items[j++]);
+    }
+    while (i < mid)
+        scratch[k++] = std::move(items[i++]);
+    while (j < right)
+        scratch[k++] = std::move(items[j++]);
+    for (size_t idx = left; idx < right; ++idx)
+        items[idx] = std::move(scratch[idx]);
+}
+
+template <class T, class Less>
+void mergeSortRange(std::vector<T> &items, std::vector<T> &scratch, size_t left, size_t right,
+                    const Less &less) {
+    if (right - left <= 1)
+        return;
+    size_t mid = left + (right - left) / 2;
+    mergeSortRange(items, scratch, left, mid, less);
+    mergeSortRange(items, scratch, mid, right, less);
+    if (!less(items[mid], items[mid - 1]))
+        return;
+    mergeRanges(items, scratch, left, mid, right, less);
+}
+
+template <class T, class Less>
+void quickSortRange(std::vector<T> &items, size_t low, size_t high, const Less &less) {
+    while (low < high) {
+        // Median-of-three pivot + Hoare partition avoids O(n^2) on sorted/equal inputs.
+        size_t mid = low + (high - low) / 2;
+        if (less(items[mid], items[low]))
+            std::swap(items[low], items[mid]);
+        if (less(items[high], items[low]))
+            std::swap(items[low], items[high]);
+        if (less(items[high], items[mid]))
+            std::swap(items[mid], items[high]);
+        T pivot = items[mid];
+        size_t i = low, j = high;
+        for (;;) {
+            while (less(items[i], pivot))
+                ++i;
+            while (less(pivot, items[j]))
+                --j;
+            if (i >= j)
+                break;
+            std::swap(items[i], items[j]);
+            ++i;
+            --j;
+        }
+        // Recurse on the shorter side first so stack depth stays O(log n).
+        if (j - low < high - (j + 1)) {
+            if (low < j)
+                quickSortRange(items, low, j, less);
+            low = j + 1;
+        } else {
+            if (j + 1 < high)
+                quickSortRange(items, j + 1, high, less);
+            high = j;
+        }
+    }
+}
+} // namespace detail
+
+/// Stable adaptive exchange sort: exits early when a pass performs no swaps.
+template <class T, class Less = std::less<T>>
+void bubbleSort(std::vector<T> &items, Less less = Less{}) {
+    size_t n = items.size();
+    while (n > 1) {
+        size_t lastSwap = 0;
+        for (size_t i = 1; i < n; ++i) {
+            if (less(items[i], items[i - 1])) {
+                std::swap(items[i - 1], items[i]);
+                lastSwap = i;
+            }
+        }
+        n = lastSwap;
+    }
+}
+
+/// In-place O(n^2) selection sort that performs at most n - 1 swaps.
+template <class T, class Less = std::less<T>>
+void selectionSort(std::vector<T> &items, Less less = Less{}) {
+    for (size_t i = 0; i + 1 < items.size(); ++i) {
+        size_t best = i;
+        for (size_t j = i + 1; j < items.size(); ++j)
+            if (less(items[j], items[best]))
+                best = j;
+        if (best != i)
+            std::swap(items[i], items[best]);
+    }
+}
+
+/// Stable adaptive insertion sort: O(n) on nearly-sorted inputs, O(n^2) worst case.
+template <class T, class Less = std::less<T>>
+void insertionSort(std::vector<T> &items, Less less = Less{}) {
+    for (size_t i = 1; i < items.size(); ++i) {
+        T key = std::move(items[i]);
+        size_t j = i;
+        while (j > 0 && less(key, items[j - 1])) {
+            items[j] = std::move(items[j - 1]);
+            --j;
+        }
+        items[j] = std::move(key);
+    }
+}
+
+/// Stable O(n log n) top-down merge sort backed by a single reusable scratch buffer.
+template <class T, class Less = std::less<T>>
+void mergeSort(std::vector<T> &items, Less less = Less{}) {
+    if (items.size() <= 1)
+        return;
+    std::vector<T> scratch(items.size());
+    detail::mergeSortRange(items, scratch, 0, items.size(), less);
+}
+
+/// In-place Hoare quick sort with median-of-three pivot selection and O(log n) stack.
+template <class T, class Less = std::less<T>>
+void quickSort(std::vector<T> &items, Less less = Less{}) {
+    if (items.size() <= 1)
+        return;
+    detail::quickSortRange(items, 0, items.size() - 1, less);
+}
+
+/// O(n log n) heap sort built directly on top of our custom MinHeap.
+template <class T, class Less = std::less<T>>
+void heapSort(std::vector<T> &items, Less less = Less{}) {
+    if (items.size() <= 1)
+        return;
+    const size_t n = items.size();
+    MinHeap<T, Less> heap(std::move(less));
+    heap.rebuild(std::move(items));
+    items.clear();
+    items.reserve(n);
+    while (!heap.empty())
+        items.push_back(heap.extract());
+}
+
+enum class SortAlgorithm { Merge, Quick, Heap, Insertion, Selection, Bubble };
+
+/// Parses a sorting algorithm identifier ("merge", "quick", "heap", "insertion", "selection",
+/// or "bubble"); throws std::invalid_argument on unsupported names.
+inline SortAlgorithm parseSortAlgorithm(std::string_view name) {
+    struct Entry {
+        std::string_view name;
+        SortAlgorithm algo;
+    };
+    static constexpr Entry table[] = {
+        {"merge", SortAlgorithm::Merge},         {"quick", SortAlgorithm::Quick},
+        {"heap", SortAlgorithm::Heap},           {"insertion", SortAlgorithm::Insertion},
+        {"selection", SortAlgorithm::Selection}, {"bubble", SortAlgorithm::Bubble},
+    };
+    for (const auto &entry : table)
+        if (entry.name == name)
+            return entry.algo;
+    throw std::invalid_argument("unknown sort algorithm");
+}
+
+/// Dispatches `items` uniformly to the selected sorting algorithm.
+template <class T, class Less = std::less<T>>
+void sortWith(SortAlgorithm algorithm, std::vector<T> &items, Less less = Less{}) {
+    switch (algorithm) {
+    case SortAlgorithm::Merge:
+        mergeSort(items, less);
+        return;
+    case SortAlgorithm::Quick:
+        quickSort(items, less);
+        return;
+    case SortAlgorithm::Heap:
+        heapSort(items, less);
+        return;
+    case SortAlgorithm::Insertion:
+        insertionSort(items, less);
+        return;
+    case SortAlgorithm::Selection:
+        selectionSort(items, less);
+        return;
+    case SortAlgorithm::Bubble:
+        bubbleSort(items, less);
+        return;
+    }
+    throw std::invalid_argument("unknown sort algorithm");
+}
+
+/// Sequential O(n) scan returning the first index matching `target`, or std::nullopt.
+template <class T, class Eq = std::equal_to<>>
+std::optional<size_t> linearSearch(const std::vector<T> &items, const T &target, Eq eq = Eq{}) {
+    for (size_t i = 0; i < items.size(); ++i)
+        if (eq(items[i], target))
+            return i;
+    return std::nullopt;
+}
+
+/// O(log n) binary search on `sorted` ordered by `less`; returns a matching index or nullopt.
+template <class T, class Less = std::less<T>>
+std::optional<size_t> binarySearch(const std::vector<T> &sorted, const T &target,
+                                   Less less = Less{}) {
+    size_t low = 0, high = sorted.size();
+    while (low < high) {
+        size_t mid = low + (high - low) / 2;
+        if (less(sorted[mid], target))
+            low = mid + 1;
+        else if (less(target, sorted[mid]))
+            high = mid;
+        else
+            return mid;
+    }
+    return std::nullopt;
 }
 } // namespace nexus

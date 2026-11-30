@@ -118,6 +118,8 @@ class Simulation {
     void restoreCheckpoint(const json &data);
     void executeRecorded(const std::string &method, const std::string &path, const json &input);
     json incident(int id) const;
+    json incidentsSorted(const std::string &sortBy = "id",
+                         const std::string &algorithm = "merge") const;
     json analytics() const;
     const Graph &graph() const {
         return graph_;

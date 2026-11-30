@@ -35,7 +35,7 @@ json coverageExperiment(const json &input, const Graph &graph, const json &stati
         for (const auto &node : graph.nodes())
             if (!existing.count(node.id))
                 candidates.push_back(node.id);
-    std::sort(candidates.begin(), candidates.end());
+    heapSort(candidates);
     if (candidates.size() < size_t(budget))
         throw std::invalid_argument("not enough station candidates");
     Simulation generator(-1);
@@ -123,7 +123,7 @@ json coverageExperiment(const json &input, const Graph &graph, const json &stati
         int selected = -1;
         json best;
         for (int candidate : candidates)
-            if (std::find(greedy.begin(), greedy.end(), candidate) == greedy.end()) {
+            if (!linearSearch(greedy, candidate).has_value()) {
                 auto trial = greedy;
                 trial.push_back(candidate);
                 auto evaluated = measure(trial, "greedy");

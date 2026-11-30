@@ -57,3 +57,18 @@ Let C be candidate station nodes, N incident samples, S existing stations, B add
 Benchmark work is the sum of actual fixed steps/dispatches for 2 policies × seed count; no constant-time simulation claim is made. Rows and raw arrival samples are bounded by duration/interval/seed limits. Coverage precomputes O((C+S) N D) routes, stores O(V N) costs, and scans trials in O(B C N (S+B)) time, including actual scoring and bounded result JSON construction. Greedy is explainable, not globally optimal.
 
 Replay restores canonical internal records, then uses the existing step/command machinery for T ticks. SQLite chooses a checkpoint by indexed (run,tick,sequence), but command validation currently reads all bounded journal entries (up to10,000) before replaying the suffix. Incident metrics/snapshot serialization are O(I) plus completion timeline sorting O(I log I). The bounded 2,000-entry activity tail uses vector erasure O(2,000) on overflow; the durable event outbox prevents dropped history. This is appropriate to the stated small educational bounds, not a claim of an unbounded high-throughput event store.
+
+## Sorting and searching algorithms
+
+All custom sorting and searching templates live in `backend/include/structures.hpp` and are exercised across the engine and tests:
+
+| Algorithm | Function | Time (best / average / worst) | Extra space | Stable | Engine usage |
+|---|---|---|---|---|---|
+| Merge Sort | `mergeSort` | O(n log n) / O(n log n) / O(n log n) | O(n) | Yes | Analytics completion `timeline` & incident sorting |
+| Quick Sort | `quickSort` | O(n log n) / O(n log n) / O(n²) | O(log n) stack | No | Benchmark `sampleMetrics` & incident sorting |
+| Heap Sort | `heapSort` | O(n log n) / O(n log n) / O(n log n) | O(n) (`MinHeap`) | No | Coverage station `candidates` & incident sorting |
+| Insertion Sort | `insertionSort` | O(n) / O(n²) / O(n²) | O(1) | Yes | Sorting `locations` filter before binary search |
+| Selection Sort | `selectionSort` | O(n²) / O(n²) / O(n²) | O(1) | No | Selectable via `sortWith` / `/api/incidents` & `/api/algorithms/benchmark` |
+| Bubble Sort | `bubbleSort` | O(n) / O(n²) / O(n²) | O(1) | Yes | Selectable via `sortWith` / `/api/incidents` & `/api/algorithms/benchmark` |
+| Linear Search | `linearSearch` | O(1) / O(n) / O(n) | O(1) | — | Coverage greedy duplicate check & search benchmark |
+| Binary Search | `binarySearch` | O(1) / O(log n) / O(log n) | O(1) | — | District spawn location filter & search benchmark |

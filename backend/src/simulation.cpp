@@ -722,10 +722,15 @@ void Simulation::step(double dt) {
             int node = 0;
             double medical = config_["medicalProbability"];
             std::array<std::vector<int>, 4> options;
+            std::vector<int> allowedLocations;
+            if (!config_["locations"].empty()) {
+                allowedLocations.reserve(config_["locations"].size());
+                for (const auto &loc : config_["locations"])
+                    allowedLocations.push_back(loc.get<int>());
+                insertionSort(allowedLocations);
+            }
             for (const auto &n : graph_.nodes())
-                if (config_["locations"].empty() ||
-                    std::find(config_["locations"].begin(), config_["locations"].end(), n.id) !=
-                        config_["locations"].end())
+                if (allowedLocations.empty() || binarySearch(allowedLocations, n.id).has_value())
                     options[n.district].push_back(n.id);
             if (config_["districtGeneration"].get<bool>()) {
                 double total = 0;
@@ -786,6 +791,29 @@ json Simulation::incident(int id) const {
         throw std::out_of_range("incident not found");
     return incidentJson(*i, time_, graph_.nodes()[i->node].district);
 }
+json Simulation::incidentsSorted(const std::string &sortBy, const std::string &algorithm) const {
+    if (sortBy != "id" && sortBy != "severity" && sortBy != "created" && sortBy != "node")
+        throw std::invalid_argument("invalid sortBy field");
+    auto algo = parseSortAlgorithm(algorithm);
+    std::vector<json> list;
+    list.reserve(incidentIds_.size());
+    for (int id : incidentIds_)
+        list.push_back(incident(id));
+    auto cmp = [&](const json &a, const json &b) {
+        if (sortBy == "created") {
+            double ta = a["created"].get<double>(), tb = b["created"].get<double>();
+            if (ta != tb)
+                return ta < tb;
+        } else if (sortBy != "id") {
+            int va = a[sortBy].get<int>(), vb = b[sortBy].get<int>();
+            if (va != vb)
+                return va < vb;
+        }
+        return a["id"].get<int>() < b["id"].get<int>();
+    };
+    sortWith(algo, list, cmp);
+    return json(list);
+}
 json Simulation::analytics() const {
     int pending = 0, active = 0, resolved = 0, cancelled = 0;
     json timeline = json::array(), districts = json::array();
@@ -823,7 +851,7 @@ json Simulation::analytics() const {
                          {"busySeconds", v.busy},
                          {"utilization", time_ > 0 ? v.busy / time_ : 0}});
     }
-    std::sort(timeline.begin(), timeline.end(), [](const json &a, const json &b) {
+    mergeSort(timeline.get_ref<json::array_t &>(), [](const json &a, const json &b) {
         return a["time"].get<double>() < b["time"].get<double>();
     });
     return {{"total", incidentIds_.size()},

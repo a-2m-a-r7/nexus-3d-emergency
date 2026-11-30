@@ -164,8 +164,19 @@ int main(int argc, char **argv) {
                        sim.configure(body(req));
                        return sim.snapshot()["config"];
                    }));
-        server.Get("/api/incidents",
-                   guarded([&](const auto &, auto &res) { reply(res, snapshot()["incidents"]); }));
+        server.Get("/api/incidents", guarded([&](const auto &req, auto &res) {
+                       if (req.has_param("sortBy") || req.has_param("algorithm")) {
+                           std::string sortBy =
+                               req.has_param("sortBy") ? req.get_param_value("sortBy") : "id";
+                           std::string algorithm =
+                               req.has_param("algorithm") ? req.get_param_value("algorithm")
+                                                          : "merge";
+                           std::lock_guard<std::mutex> lock(mutex);
+                           reply(res, sim.incidentsSorted(sortBy, algorithm));
+                           return;
+                       }
+                       reply(res, snapshot()["incidents"]);
+                   }));
         server.Get(R"(/api/incidents/(\d+))", guarded([&](const auto &req, auto &res) {
                        std::lock_guard<std::mutex> lock(mutex);
                        reply(res, sim.incident(std::stoi(req.matches[1])));
@@ -266,6 +277,18 @@ int main(int argc, char **argv) {
                     }));
         server.Get("/api/experiments",
                    guarded([&](const auto &, auto &res) { reply(res, db.experiments()); }));
+        server.Post("/api/algorithms/benchmark", guarded([&](const auto &req, auto &res) {
+                        std::unique_lock<std::mutex> lab(labMutex, std::try_to_lock);
+                        if (!lab.owns_lock()) {
+                            reply(res,
+                                  {{"error",
+                                    {{"code", "experiment_busy"},
+                                     {"message", "An experiment is already running"}}}},
+                                  409);
+                            return;
+                        }
+                        reply(res, algorithmBenchmark(body(req)));
+                    }));
         server.Post("/api/coverage", guarded([&](const auto &req, auto &res) {
                         std::unique_lock<std::mutex> lab(labMutex, std::try_to_lock);
                         if (!lab.owns_lock()) {

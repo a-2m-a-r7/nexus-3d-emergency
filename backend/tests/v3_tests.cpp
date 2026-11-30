@@ -426,6 +426,38 @@ int main() {
             check(store.history().empty());
         }
         removeDB(failedWrite);
+        Simulation sortSim;
+        sortSim.configure({{"automatic", false}, {"citySize", 6}});
+        sortSim.create({{"node", 12}, {"severity", 3}, {"type", "medical"}});
+        sortSim.create({{"node", 4}, {"severity", 1}, {"type", "fire"}});
+        sortSim.create({{"node", 20}, {"severity", 1}, {"type", "medical"}});
+        sortSim.create({{"node", 8}, {"severity", 2}, {"type", "fire"}});
+        auto bySeverity = sortSim.incidentsSorted("severity", "merge");
+        check(bySeverity.size() == 4);
+        check(bySeverity[0]["id"] == 2 && bySeverity[1]["id"] == 3 && bySeverity[2]["id"] == 4 &&
+              bySeverity[3]["id"] == 1);
+        for (const char *algo : {"quick", "heap", "insertion", "selection", "bubble"})
+            check(sortSim.incidentsSorted("severity", algo) == bySeverity);
+        auto byNode = sortSim.incidentsSorted("node", "quick");
+        check(byNode[0]["node"] == 4 && byNode[1]["node"] == 8 && byNode[2]["node"] == 12 &&
+              byNode[3]["node"] == 20);
+        fails([&] { sortSim.incidentsSorted("invalid", "merge"); });
+        fails([&] { sortSim.incidentsSorted("id", "unknown"); });
+        for (const char *order : {"random", "sorted", "reversed"}) {
+            auto report = algorithmBenchmark({{"size", 64}, {"seed", 7}, {"order", order}});
+            check(report["kind"] == "algorithm_benchmark");
+            check(report["sorting"].size() == 6);
+            check(report["searching"].size() == 3);
+            for (const auto &entry : report["sorting"])
+                check(entry["verified"] == true);
+            check(report["searching"][0]["found"] == true);
+            check(report["searching"][2]["found"] == true);
+        }
+        auto missed = algorithmBenchmark({{"size", 40}, {"order", "sorted"}, {"target", 999}});
+        check(missed["searching"][0]["found"] == false);
+        check(missed["searching"][2]["found"] == false);
+        fails([&] { algorithmBenchmark({{"size", 5}}); });
+        fails([&] { algorithmBenchmark({{"order", "shuffled"}}); });
         std::cout << checks << " NEXUS 3 checks passed\n";
         return 0;
     } catch (const std::exception &e) {

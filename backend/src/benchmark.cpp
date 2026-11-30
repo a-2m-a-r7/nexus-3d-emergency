@@ -20,7 +20,7 @@ json sampleMetrics(std::vector<double> samples) {
                 {"meanResponse", nullptr},
                 {"medianResponse", nullptr},
                 {"p95Response", nullptr}};
-    std::sort(samples.begin(), samples.end());
+    quickSort(samples);
     size_t n = samples.size();
     return {{"responseSamples", n},
             {"meanResponse", std::accumulate(samples.begin(), samples.end(), 0.0) / n},
@@ -208,5 +208,110 @@ std::string benchmarkCSV(const json &result) {
         out << "\n";
     }
     return out.str();
+}
+json algorithmBenchmark(const json &input) {
+    if (!input.is_object())
+        throw std::invalid_argument("experiment object required");
+    int size = bounded(input, "size", 400, 10, 3000),
+        seed = bounded(input, "seed", 42, 0, 2147483647);
+    std::string order = input.value("order", std::string("random"));
+    if (order != "random" && order != "sorted" && order != "reversed")
+        throw std::invalid_argument("invalid input order");
+    std::vector<int> base;
+    base.reserve(size_t(size));
+    if (order == "random") {
+        std::mt19937 rng{static_cast<uint32_t>(seed)};
+        for (int n = 0; n < size; ++n)
+            base.push_back(int(rng() % uint32_t(size * 4)));
+    } else if (order == "sorted") {
+        for (int n = 0; n < size; ++n)
+            base.push_back(n);
+    } else {
+        for (int n = size; n > 0; --n)
+            base.push_back(n - 1);
+    }
+    struct SortSpec {
+        const char *name;
+        SortAlgorithm algo;
+        const char *complexity;
+        bool stable;
+    };
+    static constexpr SortSpec specs[] = {
+        {"merge", SortAlgorithm::Merge, "O(n log n)", true},
+        {"quick", SortAlgorithm::Quick, "O(n log n) avg", false},
+        {"heap", SortAlgorithm::Heap, "O(n log n)", false},
+        {"insertion", SortAlgorithm::Insertion, "O(n^2)", true},
+        {"selection", SortAlgorithm::Selection, "O(n^2)", false},
+        {"bubble", SortAlgorithm::Bubble, "O(n^2)", true},
+    };
+    std::vector<int> reference;
+    json sorting = json::array();
+    for (const auto &spec : specs) {
+        std::vector<int> work = base;
+        size_t comparisons = 0;
+        auto start = std::chrono::steady_clock::now();
+        sortWith(spec.algo, work, [&](int a, int b) {
+            ++comparisons;
+            return a < b;
+        });
+        double ms =
+            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
+                .count();
+        if (reference.empty())
+            reference = work;
+        bool valid = std::is_sorted(work.begin(), work.end()) && work == reference;
+        if (!valid)
+            throw std::runtime_error(std::string("sort verification failed for ") + spec.name);
+        sorting.push_back({{"algorithm", spec.name},
+                           {"complexity", spec.complexity},
+                           {"stable", spec.stable},
+                           {"comparisons", comparisons},
+                           {"durationMs", ms},
+                           {"verified", valid}});
+    }
+    int target = input.contains("target") ? bounded(input, "target", 0, -2147483647, 2147483647)
+                                          : reference[reference.size() / 2];
+    auto measureSearch = [&](const char *name, const char *complexity, auto fn) {
+        size_t comparisons = 0;
+        auto start = std::chrono::steady_clock::now();
+        std::optional<size_t> found = fn(comparisons);
+        double ms =
+            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
+                .count();
+        return json{{"algorithm", name},
+                    {"complexity", complexity},
+                    {"found", found.has_value()},
+                    {"index", found ? json(*found) : json(nullptr)},
+                    {"comparisons", comparisons},
+                    {"durationMs", ms}};
+    };
+    json searching = json::array({
+        measureSearch("linear_unsorted", "O(n)",
+                      [&](size_t &cmp) {
+                          return linearSearch(base, target, [&](int a, int b) {
+                              ++cmp;
+                              return a == b;
+                          });
+                      }),
+        measureSearch("linear_sorted", "O(n)",
+                      [&](size_t &cmp) {
+                          return linearSearch(reference, target, [&](int a, int b) {
+                              ++cmp;
+                              return a == b;
+                          });
+                      }),
+        measureSearch("binary", "O(log n)",
+                      [&](size_t &cmp) {
+                          return binarySearch(reference, target, [&](int a, int b) {
+                              ++cmp;
+                              return a < b;
+                          });
+                      }),
+    });
+    return {{"kind", "algorithm_benchmark"},
+            {"configuration",
+             {{"size", size}, {"seed", seed}, {"order", order}, {"target", target}}},
+            {"sorting", sorting},
+            {"searching", searching}};
 }
 } // namespace nexus
