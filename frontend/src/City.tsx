@@ -1,7 +1,15 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Html, Line, OrbitControls, PerspectiveCamera } from '@react-three/drei'
-import { Component, memo, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
-import { Color, Group, InstancedMesh, Object3D, Vector3 } from 'three'
+import React, {
+  Component,
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from 'react'
+import { Color, Group, InstancedMesh, Mesh, Object3D, Vector3 } from 'three'
 import type { Line2, OrbitControls as Controls } from 'three-stdlib'
 import { useI18n } from './i18n'
 import {
@@ -313,7 +321,7 @@ function AnimatedRoute({
     }
     if (haloLine.current) {
       haloLine.current.geometry.setPositions(flat)
-      haloLine.current.material.opacity = f > 0 ? (emphasized ? 0.28 : 0.14) : 0
+      haloLine.current.material.opacity = f > 0 ? (emphasized ? 0.3 : 0.14) : 0
     }
     if (progress.current) {
       progress.current.dataset.progress = f.toFixed(3)
@@ -331,8 +339,31 @@ function AnimatedRoute({
   })
   if (!model || model.points.length < 2) return null
   const activeColor = model.warning ? '#e8b86f' : emphasized ? '#4cf3ff' : '#92bbc4'
+  const ghostAlternatives = emphasized
+    ? (model.alternatives ?? []).filter((opt) => !opt.selected && opt.points.length > 1)
+    : []
   return (
     <group>
+      {ghostAlternatives.map((alt) => (
+        <Line
+          key={`ghost:${alt.roads.join(',')}`}
+          points={alt.points}
+          color="#9cc5db"
+          lineWidth={2.2}
+          dashed
+          dashScale={1}
+          dashSize={0.85}
+          gapSize={0.65}
+          transparent
+          opacity={0.28}
+          depthTest={false}
+          depthWrite={false}
+          fog={false}
+          toneMapped={false}
+          frustumCulled={false}
+          renderOrder={8}
+        />
+      ))}
       <Line
         ref={oldLine}
         points={model.points}
@@ -350,7 +381,7 @@ function AnimatedRoute({
         ref={haloLine}
         points={model.points}
         color={activeColor}
-        lineWidth={emphasized ? 11.5 : 6.5}
+        lineWidth={emphasized ? 12.5 : 6.5}
         transparent
         opacity={0}
         depthTest={false}
@@ -364,7 +395,7 @@ function AnimatedRoute({
         ref={line}
         points={model.points}
         color={activeColor}
-        lineWidth={emphasized ? 5.5 : 3.2}
+        lineWidth={emphasized ? 5.8 : 3.2}
         transparent
         depthTest={false}
         depthWrite={false}
@@ -380,32 +411,51 @@ function PlanningLine({
   option,
   fraction,
   comparisonDone,
+  showWinnerLabel,
 }: {
   option: RouteOption
   fraction: number
   comparisonDone: boolean
+  showWinnerLabel: boolean
 }) {
-  const line = useRef<Line2>(null),
+  const { t } = useI18n(),
+    line = useRef<Line2>(null),
     halo = useRef<Line2>(null),
+    probe = useRef<Mesh>(null),
+    probeRing = useRef<Mesh>(null),
     shown = useRef(0)
-  // Candidate routes scan as animated dashed ghost lines; once verified, the shortest route locks in solid with a glow halo.
-  const isWinner = option.selected && (comparisonDone || fraction >= 0.99)
-  useFrame((_, dt) => {
-    shown.current += (fraction - shown.current) * Math.min(1, dt * 14)
-    const flat = clipPolyline(option.points, shown.current).flat()
+  // Step 1: scan every candidate as an animated dashed ghost line with a moving probe.
+  // Step 2: only once all alternatives are checked (`comparisonDone`) lock the shortest path solid.
+  const isWinner = option.selected && comparisonDone
+  const scanning = fraction > 0 && fraction < 1
+  useFrame(({ clock }, dt) => {
+    shown.current += (fraction - shown.current) * Math.min(1, dt * 16)
+    const clipped = clipPolyline(option.points, shown.current)
+    const flat = clipped.flat()
     if (line.current) {
       line.current.geometry.setPositions(flat)
       if (!isWinner) {
         line.current.computeLineDistances()
-        line.current.material.dashOffset -= dt * 3.2
+        line.current.material.dashOffset -= dt * 3.6
       }
     }
     if (halo.current) halo.current.geometry.setPositions(flat)
+    const tip = clipped[clipped.length - 1]
+    if (probe.current && tip) {
+      probe.current.position.set(tip[0], tip[1] + 0.35, tip[2])
+      const s = 1 + 0.18 * Math.sin(clock.elapsedTime * 10)
+      probe.current.scale.setScalar(s)
+    }
+    if (probeRing.current && tip) {
+      probeRing.current.position.set(tip[0], tip[1] + 0.08, tip[2])
+      const ringScale = 1 + 0.35 * ((clock.elapsedTime * 2) % 1)
+      probeRing.current.scale.setScalar(ringScale)
+    }
   })
   if (fraction <= 0 || option.points.length < 2) return null
-  const scanning = fraction < 1
-  const ghostColor = option.selected ? '#5eead4' : scanning ? '#ffd166' : '#a3cee3'
-  const ghostOpacity = option.selected ? 0.95 : scanning ? 0.95 : comparisonDone ? 0.65 : 0.78
+  const ghostColor = scanning ? '#ffd166' : option.selected ? '#7ee8f5' : '#9cc5db'
+  const ghostOpacity = scanning ? 0.96 : comparisonDone ? 0.52 : 0.78
+  const mid = option.points[Math.floor(option.points.length / 2)]
   return (
     <group>
       {isWinner && (
@@ -413,9 +463,9 @@ function PlanningLine({
           ref={halo}
           points={option.points}
           color="#38f2ff"
-          lineWidth={12.5}
+          lineWidth={14}
           transparent
-          opacity={0.32}
+          opacity={0.34}
           depthTest={false}
           depthWrite={false}
           fog={false}
@@ -428,7 +478,7 @@ function PlanningLine({
         ref={line}
         points={option.points}
         color={isWinner ? '#4cf3ff' : ghostColor}
-        lineWidth={isWinner ? 6.5 : scanning ? 3.8 : 2.8}
+        lineWidth={isWinner ? 7 : scanning ? 4.2 : 2.8}
         dashed={!isWinner}
         dashScale={1}
         dashSize={0.95}
@@ -442,12 +492,62 @@ function PlanningLine({
         frustumCulled={false}
         renderOrder={isWinner ? 13 : 11}
       />
+      {(scanning || (option.selected && !comparisonDone)) && (
+        <>
+          <mesh ref={probe} position={option.points[0]}>
+            <sphereGeometry args={[0.36, 14, 14]} />
+            <meshBasicMaterial color={option.selected ? '#4cf3ff' : '#ffd166'} depthTest={false} />
+          </mesh>
+          <mesh ref={probeRing} position={option.points[0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.45, 0.72, 24]} />
+            <meshBasicMaterial
+              color={option.selected ? '#4cf3ff' : '#ffd166'}
+              transparent
+              opacity={0.75}
+              depthTest={false}
+            />
+          </mesh>
+        </>
+      )}
+      {isWinner && showWinnerLabel && mid && (
+        <Html position={[mid[0], mid[1] + 1.35, mid[2]]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
+          <span className="route-winner-badge">
+            ✓ {t('route.shortest')} · {option.cost.toFixed(1)} {t('seconds')}
+          </span>
+        </Html>
+      )}
     </group>
   )
 }
-function PlanningRoutes({ model }: { model: DisplayRoute }) {
+function PlanningRoutes({
+  model,
+  running,
+  speed,
+  showWinnerLabel = true,
+}: {
+  model: DisplayRoute
+  running: boolean
+  speed: number
+  showWinnerLabel?: boolean
+}) {
   const options = model.alternatives ?? [],
-    f = comparisonFraction(model),
+    serverFraction = comparisonFraction(model),
+    liveFraction = useRef(serverFraction),
+    [smoothFraction, setSmoothFraction] = React.useState(serverFraction)
+  useLayoutEffect(() => {
+    liveFraction.current = serverFraction
+    setSmoothFraction(serverFraction)
+  }, [model.key, serverFraction])
+  useFrame((_, dt) => {
+    if (!running || !model.planning || model.planning.duration <= 0) return
+    const rate = speed / (model.planning.duration * 0.68)
+    const next = Math.min(1, liveFraction.current + dt * rate)
+    if (Math.abs(next - liveFraction.current) > 0.008) {
+      liveFraction.current = next
+      setSmoothFraction(next)
+    }
+  })
+  const f = running ? Math.max(serverFraction, smoothFraction) : serverFraction,
     comparisonDone = f >= 1
   return (
     <group>
@@ -457,6 +557,7 @@ function PlanningRoutes({ model }: { model: DisplayRoute }) {
           option={option}
           fraction={Math.max(0, Math.min(1, f * options.length - i))}
           comparisonDone={comparisonDone}
+          showWinnerLabel={showWinnerLabel}
         />
       ))}
     </group>
@@ -748,7 +849,13 @@ export default function City({
             .filter((route) => route.key !== model?.key)
             .map((route) =>
               route.planning ? (
-                <PlanningRoutes key={route.key} model={route} />
+                <PlanningRoutes
+                  key={route.key}
+                  model={route}
+                  running={state.status === 'running'}
+                  speed={state.speed}
+                  showWinnerLabel={false}
+                />
               ) : (
                 <AnimatedRoute
                   key={route.key}
@@ -760,7 +867,12 @@ export default function City({
               ),
             )}
           {model?.planning ? (
-            <PlanningRoutes key={model.key} model={model} />
+            <PlanningRoutes
+              key={model.key}
+              model={model}
+              running={state.status === 'running'}
+              speed={state.speed}
+            />
           ) : (
             <AnimatedRoute model={model} city={city} progress={progress} />
           )}
@@ -776,6 +888,9 @@ export default function City({
           data-option-count={model.alternatives?.length ?? 0}
           data-route-key={model.key}
         >
+          <div className={`phase-pill ${comparisonFraction(model) >= 1 ? 'done' : 'checking'}`}>
+            {t(comparisonFraction(model) >= 1 ? 'route.phaseSelected' : 'route.phaseChecking')}
+          </div>
           <strong>
             {t(comparisonFraction(model) >= 1 ? 'route.selected' : 'route.comparing')}
           </strong>
@@ -783,20 +898,27 @@ export default function City({
           <div className="search-track">
             <i style={{ width: `${comparisonFraction(model) * 100}%` }} />
           </div>
-          {model.alternatives?.map((option, i) => (
-            <div
-              key={option.roads.join(',')}
-              className={`search-option ${comparisonFraction(model) * (model.alternatives?.length ?? 0) > i ? 'shown' : ''} ${option.selected ? 'best' : 'ghost'}`}
-            >
-              <span>
-                <i className={`option-swatch ${option.selected ? 'solid' : 'dashed'}`} />
-                {t(option.selected ? 'route.shortest' : 'route.option', { number: i + 1 })}
-              </span>
-              <b>
-                {option.cost.toFixed(1)} {t('seconds')}
-              </b>
-            </div>
-          ))}
+          {model.alternatives?.map((option, i) => {
+            const count = model.alternatives?.length ?? 0
+            const slice = comparisonFraction(model) * count - i
+            const shown = slice > 0
+            const activeScan = slice > 0 && slice < 1
+            const won = comparisonFraction(model) >= 1 && option.selected
+            return (
+              <div
+                key={option.roads.join(',')}
+                className={`search-option ${shown ? 'shown' : ''} ${activeScan ? 'scanning' : ''} ${won ? 'best' : 'ghost'}`}
+              >
+                <span>
+                  <i className={`option-swatch ${won ? 'solid' : 'dashed'}`} />
+                  {t(option.selected ? 'route.shortest' : 'route.option', { number: i + 1 })}
+                </span>
+                <b>
+                  {option.cost.toFixed(1)} {t('seconds')}
+                </b>
+              </div>
+            )
+          })}
           <small>{t('route.comparisonHint')}</small>
         </div>
       )}

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {moduleUrl} from './load-ts.mjs'
-const {validatePath,clipPolyline,displayRoute,vehicleRoutes,comparisonFraction}=await import(await moduleUrl('src/routeGeometry.ts'))
+const {validatePath,clipPolyline,displayRoute,vehicleRoutes,comparisonFraction,offsetPolyline}=await import(await moduleUrl('src/routeGeometry.ts'))
 const {mergeState,eventText}=await import(await moduleUrl('src/types.ts'))
 const {translate,messages}=await import(await moduleUrl('src/translations.ts'))
 function fixture(){return {runId:1,revision:1,city:{layoutKey:'test',networkRevision:0,nodes:[{id:0,x:0,z:0},{id:1,x:8,z:0},{id:2,x:8,z:8}],roads:[{id:0,from:0,to:1,closed:false},{id:1,from:1,to:2,closed:false}]},vehicles:[],lastRoute:{id:1,reachable:true,nodes:[0,1,2],roads:[0,1],cost:8,eta:8,status:'ready'}}}
@@ -37,4 +37,11 @@ test('displayRoute prioritizes a departing dispatched unit over an already en_ro
  const route=displayRoute(s,null,false);
  assert.equal(route.status,'dispatched');
  assert.equal(route.planning.remaining,3);
+})
+test('offsetPolyline separates interior ghost corners while anchoring start and destination',()=>{
+ const base=[[0,0.37,0],[8,0.37,0],[8,0.37,8]];
+ const shifted=offsetPolyline(base,0.42);
+ assert.deepEqual(shifted[0],base[0]);
+ assert.deepEqual(shifted[2],base[2]);
+ assert.notDeepEqual(shifted[1],base[1]);
 })

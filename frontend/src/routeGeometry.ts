@@ -9,8 +9,33 @@ export type RouteOption = {
 export function comparisonFraction(model: DisplayRoute): number {
   const p = model.planning
   return p && p.duration > 0
-    ? Math.max(0, Math.min(1, (p.duration - p.remaining) / (p.duration * 0.85)))
+    ? Math.max(0, Math.min(1, (p.duration - p.remaining) / (p.duration * 0.68)))
     : 1
+}
+export function offsetPolyline(points: Point[], offset: number): Point[] {
+  if (!offset || points.length < 3) return points
+  const normal = (a: Point, b: Point): [number, number] => {
+    const dx = b[0] - a[0],
+      dz = b[2] - a[2],
+      len = Math.hypot(dx, dz)
+    return len > 1e-6 ? [-dz / len, dx / len] : [0, 0]
+  }
+  return points.map((p, i) => {
+    if (i === 0 || i === points.length - 1) return p
+    const [n1x, n1z] = normal(points[i - 1], p),
+      [n2x, n2z] = normal(p, points[i + 1])
+    let nx = n1x + n2x,
+      nz = n1z + n2z
+    const len = Math.hypot(nx, nz)
+    if (len > 1e-6) {
+      nx /= len
+      nz /= len
+    } else {
+      nx = n1x
+      nz = n1z
+    }
+    return [p[0] + nx * offset, p[1], p[2] + nz * offset] as Point
+  })
 }
 export type Point = [number, number, number]
 export type DisplayRoute = {
@@ -34,13 +59,19 @@ export function routeOptions(
   alternatives: Route[] = [],
   selectedRoads: number[],
 ): RouteOption[] {
+  const laneOffsets = [0.42, -0.42, 0.72, -0.72]
+  let ghostIndex = 0
   return alternatives
     .filter((r) => r.reachable && r.cost !== null && validatePath(city, r.nodes, r.roads))
     .map((r) => {
       const selected = r.roads.join(',') === selectedRoads.join(',')
-      const y = selected ? 0.44 : 0.37
+      const y = selected ? 0.45 : 0.37
+      const raw = r.nodes.map((n) => [city.nodes[n].x, y, city.nodes[n].z] as Point)
+      const points = selected
+        ? raw
+        : offsetPolyline(raw, laneOffsets[ghostIndex++ % laneOffsets.length])
       return {
-        points: r.nodes.map((n) => [city.nodes[n].x, y, city.nodes[n].z] as Point),
+        points,
         nodes: r.nodes,
         roads: r.roads,
         cost: r.cost!,

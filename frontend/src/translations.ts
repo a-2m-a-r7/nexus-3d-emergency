@@ -467,6 +467,8 @@ export const messages = {
     'Route comparison duration (sim s, 0–15)',
     'مدة مقارنة المسارات (ث محاكاة، ٠–١٥)',
   ],
+  'route.phaseChecking': ['1/2 · Checking ghost paths', '١/٢ · فحص المسارات الوهمية'],
+  'route.phaseSelected': ['2/2 · Best route locked', '٢/٢ · تم تثبيت أفضل طريق'],
   'route.comparing': ['Checking ghost routes…', 'جارٍ فحص المسارات الوهمية…'],
   'route.selected': ['Shortest route selected', 'تم اختيار أقصر طريق'],
   'route.shortest': ['Shortest route', 'أقصر طريق'],
