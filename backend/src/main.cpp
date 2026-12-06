@@ -438,6 +438,15 @@ int main(int argc, char **argv) {
                                            "OpenAI was not used.\nRecorded facts:\n";
                     answer += "runId = " + state["runId"].dump() +
                               "\nrevision = " + state["revision"].dump() +
+                              "\nanalytics.pending = " + state["analytics"]["pending"].dump() +
+                              "\nanalytics.total = " + state["analytics"]["total"].dump() +
+                              "\nanalytics.active = " + state["analytics"]["active"].dump() +
+                              "\nanalytics.resolved = " + state["analytics"]["resolved"].dump() +
+                              "\nanalytics.arrivals = " + state["analytics"]["arrivals"].dump() +
+                              "\nanalytics.averageResponse = " +
+                              state["analytics"]["averageResponse"].dump() +
+                              "\nanalytics.utilization = " +
+                              state["analytics"]["utilization"].dump() +
                               "\nanalytics = " + state["analytics"].dump();
                     reply(res, {{"answer", answer},
                                 {"provider", "offline"},
