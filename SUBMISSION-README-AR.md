@@ -2,6 +2,20 @@
 
 نسخة تسليم Windows x64، بتاريخ 19 نوفمبر 2026. تحتوي على المصدر، ونسخة تشغيل مبنية، وتقرير عربي كامل، وصور فعلية ونتائج التجارب.
 
+## فريق المشروع
+
+| الطالب | الرقم الجامعي |
+|---|---:|
+| Ammar Ahmed | 25030177 |
+| Yousif Ahmed | 25030261 |
+| Aya Mohamed Abdelmoniem | 25030226 |
+| Ahmed Anter Mohamed Elsayed | 25030080 |
+| Basem Elsayed Mostafa | 25030469 |
+
+رابط المستودع العام: https://github.com/a-2m-a-r7/nexus-3d-emergency
+رابط العرض المنشور: https://nexus-3d-emergency.vercel.app
+ملف العرض: NEXUS-3.0-Presentation-AR.pptx
+
 ## التشغيل السريع
 
 1. فك ZIP بالكامل في مجلد قابل للكتابة، ولا تشغّله من داخل الأرشيف.

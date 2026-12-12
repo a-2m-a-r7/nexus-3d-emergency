@@ -30,6 +30,9 @@ for filename in ['README.md', 'SUBMISSION-README-AR.md', 'Start-NEXUS.cmd', '.en
 shutil.copy2(ROOT / 'backend/build/Release/nexus_server.exe', STAGE / 'runtime/nexus_server.exe')
 for name in ['NEXUS-3.0-Complete-Guide-AR.pdf', 'NEXUS-3.0-Complete-Guide-AR.html']:
     shutil.copy2(ROOT / 'output/pdf' / name, STAGE / name)
+(STAGE / 'GitHub-Link.txt').write_text(
+    'Public GitHub repository: https://github.com/a-2m-a-r7/nexus-3d-emergency\n'
+    'Live demo: https://nexus-3d-emergency.vercel.app\n', encoding='utf-8')
 
 # Never incorporate stale/foreign material into the ZIP: enumerate this same allowlist.
 approved = []

@@ -1,6 +1,16 @@
 # NEXUS 3.0 — Emergency Simulation & Research Lab
 
-[افتح النسخة المنشورة على Vercel](https://nexus-3d-emergency.vercel.app) · [التقرير المصور الكامل PDF](docs/NEXUS-3.0-Complete-Guide-AR.pdf)
+[Public GitHub repository](https://github.com/a-2m-a-r7/nexus-3d-emergency) · [Vercel demo](https://nexus-3d-emergency.vercel.app) · [English project report](output/submission/NEXUS-3.0-Submission/NEXUS-3.0-Project-Report-EN.pdf) · [English presentation](output/submission/NEXUS-3.0-Submission/NEXUS-3.0-Presentation-EN.pptx)
+
+## فريق المشروع
+
+| الطالب | الرقم الجامعي |
+|---|---:|
+| Ammar Ahmed | 25030177 |
+| Yousif Ahmed | 25030261 |
+| Aya Mohamed Abdelmoniem | 25030226 |
+| Ahmed Anter Mohamed Elsayed | 25030080 |
+| Basem Elsayed Mostafa | 25030469 |
 
 نسخة الويب تعمل بمحرك C++ الأصلي، ولكل زائر جلسة منفصلة. **حفظ جلسة الويب مؤقت** وقد يبدأ من جديد عند توقف الحاوية أو انتقال الطلبات لحاوية أخرى؛ استخدم نسخة سطح المكتب للحفظ المحلي الدائم. [تفاصيل النشر وحدوده](docs/cloud-deployment.md).
 
